@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="2026.11.28-1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="2026.11.29-1"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Auto E-Class Record 2026</title>
 <style>
 :root{--navy:#0f1f3d;--yel:#f6c23e;--grn:#1fa971;--red:#d6394a;--bg:#f4f6fb;--line:#e3e7f0;--mut:#6b7590}
@@ -33,6 +33,17 @@ td input,td select{width:100%;min-width:90px}.att{border:1px solid #b8c2d8}.att 
 .sub{color:var(--mut);margin:-8px 0 12px}.tag{background:var(--navy);color:#fff;border-radius:5px;font-size:10px;padding:1px 6px}.right{margin-left:auto;display:flex;gap:8px}
 @media(max-width:760px){body{display:block}aside{width:auto;height:auto;position:static;display:flex;flex-wrap:wrap}aside h6,.logo small{display:none}}
 #sideTog{position:fixed;top:50%;left:210px;transform:translateY(-50%);width:16px;height:56px;padding:0;border:0;border-radius:0 8px 8px 0;background:var(--navy);color:#cfd8ee;font-size:15px;line-height:1;cursor:pointer;z-index:8;opacity:.85;box-shadow:2px 0 8px #0f1f3d33}#sideTog:hover,#sideTog:focus-visible{opacity:1;background:#1b2f5c;outline:none}body.side-off aside{display:none}body.side-off #sideTog{left:0}@media(max-width:760px){#sideTog{left:0!important;width:12px}}@media print{#sideTog{display:none!important}}
+.hcbar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 8px;padding:6px 8px;border:1px solid var(--line);border-radius:10px;background:#fff}.hcbar .btn{padding:5px 10px;font-size:12.5px}.hcbar .hcn{font-size:12px;color:var(--mut);margin-left:auto}
+.gt td[data-ck]{position:relative}.gt td.hsel{outline:2px solid var(--yel);outline-offset:-2px;background:#fff6d6}
+.gt td.hid{background:repeating-linear-gradient(135deg,#eef1f7 0 5px,#e3e8f3 5px 10px)}.gt td.hid.hsel{background:repeating-linear-gradient(135deg,#fff3c9 0 5px,#ffe9a6 5px 10px)}
+.gt td.hid input.sc{color:transparent;caret-color:transparent;background:transparent!important;pointer-events:none;user-select:none}
+.gt td.hid .eo{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;color:#7d8db3}
+.gt td.hid.hrev input.sc{color:#6b7590;font-style:italic}.gt td.hid.hrev .eo{inset:auto 1px 1px auto;display:block;line-height:0}.gt td.hid.hrev .eo svg{width:10px;height:10px}
+.gt.selmode input.sc{pointer-events:none;user-select:none}.gt th.hch{cursor:pointer}.gt th.hch:hover{background:#fff3c9}
+#hcMenu{position:fixed;z-index:20;background:#fff;border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 28px #0f1f3d40;padding:4px;min-width:240px;font-size:13px}
+#hcMenu button{display:block;width:100%;text-align:left;border:0;background:none;padding:7px 10px;border-radius:7px;cursor:pointer}#hcMenu button:hover,#hcMenu button:focus-visible{background:#f1f4fb;outline:none}#hcMenu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+@media print{.hcbar,#hcMenu{display:none!important}.gt td.hid input.sc{color:transparent!important}.gt td.hid .eo{display:none}.gt td.hsel{outline:0;background:none}}
+.hccw{display:block;line-height:1;margin-bottom:2px}.hccw input{width:13px;height:13px;margin:0;cursor:pointer;accent-color:var(--navy)}.hccbar{margin-top:6px;align-items:center}.hcal{font-size:12px;display:flex;flex-direction:row;gap:6px;align-items:center;font-weight:400;white-space:nowrap;width:auto}.hcal input{width:auto;flex:none;margin:0}.hcchips{display:flex;flex-wrap:wrap;gap:5px;align-items:center;flex-basis:100%}.hcchip{border:1px dashed #b02a4d;background:#fff4f6;color:#b02a4d;border-radius:999px;padding:2px 10px;font:600 12px inherit;cursor:pointer}.hcchip.on{background:#b02a4d;color:#fff;border-style:solid}
 @media print{aside,.top .btn,.top select,.chip,.noprint{display:none!important}body{background:#fff}main{padding:0}}
 .gt th,.gt td{text-align:center;padding:2px 3px;font-size:12px}.gt th{background:#f1f4fb}.gt .n{text-align:left;position:sticky;left:0;background:#fff;z-index:1;min-width:210px}.gt th:first-child{position:sticky;left:0;z-index:2}.gt td input.sc{min-width:0;width:44px;text-align:center;padding:3px}.gt .hps td{background:#fff8dd}.gt td.b{font-weight:800;background:#e8f7ef}.gt td.x{color:var(--red);font-weight:800}@page{size:landscape}
 .wi{width:58px;padding:3px;text-align:center}.tab b{margin-left:6px;color:#c0394a}
@@ -138,9 +149,24 @@ table.tcr td .lnk{background:none;border:0;padding:0;font:inherit;font-weight:70
 .pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:#5b6784;cursor:pointer;border-radius:8px;padding:0}
 .pw-eye:hover{background:#eef2ff;color:#0f1f3d}.pw-eye[aria-pressed=true]{color:#0f1f3d}
 #modal .box.wide{width:min(1000px,96vw)}
+/* --- added: individual attendance % for one or more months (Monthly summary) --- */
+.ap{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ap h4{margin:0 0 2px;font-size:15px}
+.apm{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.apm .tab{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:5px 11px;border:0;font:inherit;font-weight:600;color:inherit}
+.apm .tab.on{color:#fff}
+.apm .tab small{font-weight:500;font-size:10px;opacity:.75}
+.apm .tab.nd{opacity:.6}.apm .tab.on.nd{opacity:.9}
+.apt{margin-top:10px}.apt td.num,.apt th.num{text-align:right}.apt td.n{min-width:150px}
+.apt tr.apg th{text-align:left;background:#f1f4fb;color:var(--navy)}
+.apt tr.apf td{font-weight:700;background:#f7f9fd}
+.apbar{display:inline-block;vertical-align:middle;width:60px;height:7px;border-radius:4px;background:#e4e9f4;margin-left:8px;overflow:hidden}
+.apbar i{display:block;height:100%;background:var(--navy)}
+#pctPrint{display:none}
+@media print{body.pq-pct{display:block;background:#fff;margin:0}body.pq-pct aside,body.pq-pct main,body.pq-pct #modal,body.pq-pct #toast,body.pq-pct #printArea,body.pq-pct #ecrPrint,body.pq-pct #tcPrint,body.pq-pct #updBar{display:none!important}body.pq-pct #pctPrint{display:block;padding:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <aside id="side"></aside><main id="main"></main>
-<div id="modal"><div class="box" id="mbox"></div></div><div id="toast"></div><div id="printArea"></div><div id="ecrPrint"></div><div id="tcPrint"></div>
+<div id="modal"><div class="box" id="mbox"></div></div><div id="toast"></div><div id="printArea"></div><div id="ecrPrint"></div><div id="tcPrint"></div><div id="pctPrint"></div>
 <script type="text/plain" id="pdfjs-lib">/**
  * @licstart The following is the entire license notice for the
  * JavaScript code in this page
@@ -232,7 +258,7 @@ $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 function render(){
  if(SHARE)return shareRender();if(typeof pgRefresh==='function')pgRefresh();if(scan.on||scan.starting)stopScan(true);if(ensureQR())commit();
  const nav=[['dash','Dashboard',''],['h','Teacher forms'],['learners','Learners','SF1'],['record','Class Record','ECR'],['att','Attendance','SF2'],['books','Books','SF3'],['ecrx','Class Grades Record','DepEd'],['topx','Top Students & Certificates','New'],['hb','School Handbook',''],['h','School head forms'],['soon','Promotion · Health · Report Cards','SF5-10'],['set','Settings & Profile','']];
- $('#side').innerHTML=`<div class="logo"><i>SF</i><div>E-Class Record<small>SF1–SF10 · ${esc(S.p.year)}</small></div></div>`+nav.map(n=>n[0]==='h'?`<h6>${n[1]}</h6>`:`<div class="nav ${view===n[0]?'on':''}" onclick="${n[0]==='soon'?"toast('Not included in this version')":`go('${n[0]}')`}"><span>${n[1]}</span>${n[2]?`<b>${n[2]}</b>`:''}</div>`).join('')+`<p style="font-size:11px;color:#7d8db3;margin:16px 6px">Auto-saves every change on this device. Back up weekly in Settings.<br><span id="verTag">Version 2026.11.28-1 · <a href="#" style="color:inherit" onclick="updCheck(true);return false">Check for updates</a></span></p>`;
+ $('#side').innerHTML=`<div class="logo"><i>SF</i><div>E-Class Record<small>SF1–SF10 · ${esc(S.p.year)}</small></div></div>`+nav.map(n=>n[0]==='h'?`<h6>${n[1]}</h6>`:`<div class="nav ${view===n[0]?'on':''}" onclick="${n[0]==='soon'?"toast('Not included in this version')":`go('${n[0]}')`}"><span>${n[1]}</span>${n[2]?`<b>${n[2]}</b>`:''}</div>`).join('')+`<p style="font-size:11px;color:#7d8db3;margin:16px 6px">Auto-saves every change on this device. Back up weekly in Settings.<br><span id="verTag">Version 2026.11.28-4 · <a href="#" style="color:inherit" onclick="updCheck(true);return false">Check for updates</a></span></p>`;
  const c=C(),titles={dash:'Dashboard',learners:'Learners',record:'Class Record',att:'Attendance',books:'Books',ecrx:'Class Grades Record (DepEd ECR)',topx:'Top Students & Certificates',hb:'School Handbook',set:'Settings & Profile'};
  const sel=`<select onchange="S.cur=this.value;commit();render()">${S.classes.map(k=>`<option value="${k.id}" ${k.id===S.cur?'selected':''}>${esc(k.name)}</option>`).join('')||'<option>No class yet</option>'}</select>`;
  let body=''; if(!c&&view!=='set'&&view!=='dash'&&view!=='hb')body=`<div class="card">Create a class first.<br><br><button class="btn y" onclick="newClass()">+ New class</button></div>`;
@@ -267,7 +293,7 @@ function attGrid(){const c=C(),g=sorted(c),ALL=days(),A=(c.att[month]||={}),NC=A
  const sm=[['Enrolment as of first Friday',nm,nf,n],['Registered learners, end of month',nm,nf,n],['Average daily attendance',avgOf(g.M).toFixed(2),avgOf(g.F).toFixed(2),avg.toFixed(2)],['% of attendance for the month',nm?(avgOf(g.M)/nm*100).toFixed(1):'0.0',nf?(avgOf(g.F)/nf*100).toFixed(1):'0.0',pct.toFixed(1)]];
  return `<div class="card"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div><span class="tag">SF2</span><h2 style="margin:2px 0">Daily Attendance</h2><div class="sub" style="margin:0">In the <b>Class?</b> row, tap a date to mark it ✓ (has class) or ✕ (no class). For learners, choose a mark below (Late, Cutting classes, Absent, Present), then tap the boxes. Tap a marked box again to clear it. With “Quick tap” a box cycles ✕ Absent → T Late → clear. The Photo cards and Scan QR tabs record the same marks.</div></div><span class="right noprint"><input type="month" value="${month}" onchange="month=this.value;render()"><button class="btn" onclick="clearMonth()">Clear month</button><button class="btn d" onclick="window.print()">Print / Export SF2</button></span></div>
  ${brushBar()}<table class="att" style="margin-top:12px"><tr><th class="n">Learner (${D.length} school days)</th>${ALL.map(d=>`<th>${d[0]}<br>${d[1]}</th>`).join('')}<th>Absent</th><th>Tardy</th><th>Cut</th></tr><tr class="cls"><td class="n"><b>Class?</b></td>${ALL.map(([d])=>`<td><span class="cell ${NC[d]?'x':'ok'}" title="${NC[d]?'No class'+calNote(d):'Has class'}" onclick="togDay(${d})">${NC[d]?'✕':'✓'}</span></td>`).join('')}<td colspan="3"></td></tr><tr><th colspan="${ALL.length+4}" style="text-align:left">Male</th></tr>${g.M.map(row).join('')}<tr><th colspan="${ALL.length+4}" style="text-align:left">Female</th></tr>${g.F.map((l,i)=>row(l,i)).join('')}<tr><td class="n"><b>Present per day</b></td>${prAll(all).map(v=>`<td><b>${v}</b></td>`).join('')}<td colspan="3"></td></tr></table></div>
- <div class="card" style="max-width:460px"><h3 style="margin-top:0">Monthly summary</h3><table><tr><th>Item</th><th>M</th><th>F</th><th>Total</th></tr>${sm.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div>`}
+ <div class="card" style="max-width:780px"><h3 style="margin-top:0">Monthly summary</h3><div style="max-width:460px"><table><tr><th>Item</th><th>M</th><th>F</th><th>Total</th></tr>${sm.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div><div id="apBox">${apHTML()}</div></div>`}
 var attBrush='cycle';
 function setBrush(v){attBrush=v;render()}
 function tog(id,d){const A=(C().att[month]||={}),a=(A[id]||={}),cur=a[d]||'';let nv;
@@ -277,6 +303,58 @@ function brushBar(){const B=[['cycle','Quick tap','✕ → T → clear'],['x','�
  return `<div class="noprint brush" role="group" aria-label="Mark to put in the boxes"><b>Mark:</b>${B.map(b=>`<button class="bb ${b[0]==='clear'||b[0]==='cycle'?'':'cell '+(CCLS[b[0]]||'')} ${attBrush===b[0]?'on':''}" aria-pressed="${attBrush===b[0]}" onclick="setBrush('${b[0]}')">${b[1]?`<span class="bs">${b[1]}</span> `:''}${b[2]}</button>`).join('')}</div>`}
 function togDay(d){const A=(C().att[month]||={}),nc=(A._nc||={});if(nc[d])delete nc[d];else nc[d]=1;commit();render()}
 function clearMonth(){if(confirm('Clear all attendance for this month?')){const nc=(C().att[month]||{})._nc;C().att[month]=nc?{_nc:nc}:{};commit();render()}}
+/* ===== Added: individual attendance % for one or more selected months (inside the Monthly summary) =====
+   Read-only. It uses the same records as the SF2 grid, c.att[YYYY-MM][learnerId][day], and the same "Class?" (_nc) days.
+   Nothing new is stored in the class data; only the chosen months are remembered in this browser. */
+var apSel=(function(){try{const a=JSON.parse(localStorage.getItem('ecr-ap-months')||'null');return Array.isArray(a)?a.filter(x=>/^\d{4}-\d{2}$/.test(x)):null}catch(e){return null}})();
+function apLabel(ym){return new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleDateString(undefined,{month:'short',year:'numeric'})}
+function apMonths(c){const s=new Set(),o=PHCAL.open,z=PHCAL.close,ey=+z.slice(0,4),em=+z.slice(5,7);let y=+o.slice(0,4),m=+o.slice(5,7);
+ while(y<ey||(y===ey&&m<=em)){s.add(y+'-'+String(m).padStart(2,'0'));if(++m>12){m=1;y++}}
+ Object.keys(c.att||{}).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k))s.add(k)});s.add(month);return[...s].sort()}
+function apEff(c){const all=apMonths(c);return apSel===null?[month]:[...new Set(apSel.filter(x=>all.includes(x)))].sort()}
+function apHasData(A){return Object.keys(A).some(k=>k==='_nc'?Object.keys(A._nc||{}).length>0:Object.keys(A[k]||{}).length>0)}
+function apMarked(A,d){return Object.keys(A).some(k=>k!=='_nc'&&A[k]&&A[k][d])}
+/* class days of one month: weekdays only, not marked "No class", not after today, not outside the school year (unless attendance was recorded that day) */
+function apDays(c,ym){const A=c.att[ym]||{},NC=A._nc||{},today=todayISO(),y=+ym.slice(0,4),m=+ym.slice(5,7),out=[];
+ for(let d=1,n=new Date(y,m,0).getDate();d<=n;d++){const w=new Date(y,m-1,d).getDay();if(!w||w>5||NC[d])continue;
+  const iso=ym+'-'+String(d).padStart(2,'0');if(iso>today)continue;
+  const ci=calInfo(iso);if(ci&&(ci.why==='before'||ci.why==='after')&&!apMarked(A,d))continue;out.push(d)}
+ return out}
+function apCalc(c,sel){const g=sorted(c),all=[...g.M,...g.F],per=[],skip=[],use=[];let total=0,hol=0;
+ [...new Set(sel)].sort().forEach(ym=>{const A=c.att[ym]||{};if(!apHasData(A)){skip.push(ym);return}
+  const D=apDays(c,ym);per.push([ym,D.length]);total+=D.length;if(D.length)use.push([ym,D]);
+  D.forEach(d=>{const ci=calInfo(ym+'-'+String(d).padStart(2,'0'));if(ci&&(ci.why==='holiday'||ci.why==='break')&&!apMarked(A,d))hol++})});
+ const R={};all.forEach(l=>{let p=0,x=0,t=0,k=0;
+  use.forEach(([ym,D])=>{const a=(c.att[ym]||{})[l.id]||{};D.forEach(d=>{const v=a[d];if(v==='x')x++;else if(v==='c')k++;else{p++;if(v==='t')t++}})});
+  R[l.id]={p,x,t,c:k}});
+ return{g,all,total,per,skip,hol,R}}
+function apTable(c,sel,pr){
+ const r=apCalc(c,sel),fp=v=>v===null?'—':v.toFixed(1)+'%',pc=p=>r.total?p/r.total*100:null;
+ const info=`<div class="sub" style="margin:8px 0 0"><b>${r.total}</b> class day${r.total===1?'':'s'} counted${r.per.length?': '+r.per.map(([ym,n])=>apLabel(ym)+' ('+n+')').join(', '):''}.</div>`;
+ const warn=pr?'':(r.skip.length?`<div class="smsg warn" style="margin:8px 0 0">No attendance has been recorded for ${r.skip.map(apLabel).join(', ')}, so ${r.skip.length===1?'that month was':'those months were'} left out of the percentages.</div>`:'')
+  +(r.hol?`<div class="smsg warn" style="margin:8px 0 0">${r.hol} official no-class day${r.hol>1?'s':''} (holiday / year-end break) in the selected months ${r.hol>1?'are':'is'} not marked “No class” yet, so ${r.hol>1?'they are':'it is'} counted as class day${r.hol>1?'s':''}. <button class="btn y" onclick="applyCal(false)" style="margin-left:6px">Mark official no-class days</button></div>`:'');
+ if(!r.total)return info+warn+`<div class="sub" style="margin-top:8px">There are no class days to count in the selected month${sel.length>1?'s':''} yet.</div>`;
+ const row=(l,i)=>{const s=r.R[l.id],v=pc(s.p);return`<tr><td class="n">${i+1}. ${esc(l.last)}, ${esc(l.first)}</td><td class="num">${s.p}</td><td class="num">${s.t}</td><td class="num">${s.x}</td><td class="num">${s.c}</td><td class="num"><b>${fp(v)}</b><span class="apbar"><i style="width:${v===null?0:Math.max(0,Math.min(100,v))}%"></i></span></td></tr>`};
+ const avg=L=>L.length?fp(L.reduce((a,l)=>a+r.R[l.id].p,0)/(L.length*r.total)*100):'—',fr=(t,L)=>L.length?`<tr class="apf"><td class="n">${t}</td><td colspan="4"></td><td class="num">${avg(L)}</td></tr>`:'';
+ const grp=(t,L)=>L.length?`<tr class="apg"><th colspan="6">${t}</th></tr>${L.map(row).join('')}`:'';
+ return info+warn+`<table class="apt"><tr><th class="n">Learner</th><th class="num">Present</th><th class="num">Late</th><th class="num">Absent</th><th class="num">Cut</th><th class="num">Attendance %</th></tr>${grp('Male',r.g.M)}${grp('Female',r.g.F)}${fr('Male average',r.g.M)}${fr('Female average',r.g.F)}${fr('All learners',r.all)}</table>
+ <div class="sub" style="margin:6px 0 0">Attendance % = days present ÷ class days × 100, combined across the selected months. Late days count as present, as in the SF2 grid. Cut = cutting classes, counted as absent.</div>`}
+function apHTML(){const c=C();if(!c)return'';const all=apMonths(c),sel=apEff(c),on=new Set(sel);
+ const chips=all.map(ym=>{const has=apHasData(c.att[ym]||{}),n=has?apDays(c,ym).length:0,t=has?n+' day'+(n===1?'':'s'):'no records';
+  return`<button type="button" class="tab ${on.has(ym)?'on':''} ${has?'':'nd'}" data-m="${ym}" aria-pressed="${on.has(ym)}" title="${has?t+' counted':'No attendance recorded for this month yet'}" onclick="apToggle('${ym}')">${apLabel(ym)}<small>${t}</small></button>`}).join('');
+ return`<div class="ap"><h4>Individual attendance %</h4><div class="sub" style="margin:0">Tap one month, or as many months as you need. Percentages update right away and combine all selected months.</div>
+ <div class="apm noprint" role="group" aria-label="Months to include">${chips}</div>
+ <div class="noprint" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" onclick="apAll()">Select all months</button><button class="btn" onclick="apNone()">Clear selection</button><button class="btn d" onclick="apPrint()" ${sel.length?'':'disabled'}>🖨 Print this list</button></div>
+ ${sel.length?apTable(c,sel,false):'<div class="sub" style="margin-top:10px">Select at least one month to see each learner’s attendance percentage.</div>'}</div>`}
+function apPaint(){const e=$('#apBox');if(e)e.innerHTML=apHTML()}
+function apSave(){try{localStorage.setItem('ecr-ap-months',JSON.stringify(apSel))}catch(e){}}
+function apToggle(ym){const c=C(),s=new Set(apEff(c));s.has(ym)?s.delete(ym):s.add(ym);apSel=[...s].sort();apSave();apPaint();const b=document.querySelector('#apBox [data-m="'+ym+'"]');if(b)b.focus()}
+function apAll(){apSel=apMonths(C());apSave();apPaint()}
+function apNone(){apSel=[];apSave();apPaint()}
+function apPrint(){const c=C(),sel=c?apEff(c):[],box=$('#pctPrint');if(!c||!sel.length||!box)return;
+ box.innerHTML=`<h2 style="margin:0 0 4px">Individual attendance percentage</h2><div style="margin:0 0 8px;color:#444">${esc((S.p&&S.p.school)||'')}${S.p&&S.p.school?' · ':''}${esc(c.name)} · ${sel.map(apLabel).join(', ')}</div>`+apTable(c,sel,true);
+ document.body.classList.add('pq-pct');setTimeout(()=>window.print(),250)}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('pq-pct');const b=$('#pctPrint');if(b)b.innerHTML=''});
 /* class record */
 function recordBase(){return C().mode==='num'?numRec():descRec()}
 function descRec(){const c=C(),g=sorted(c),s=c.subj[tab]||c.subj[0],k=x=>`${s}|${term}|${x}`;
@@ -296,20 +374,126 @@ const R2=x=>Math.round((x+1e-9)*100)/100,tr=g=>{let o=60;for(const[l,v]of TT)if(
 const sm=a=>{const n=(a||[]).filter(v=>!E(v)).map(Number);return n.length?n.reduce((x,y)=>x+y,0):''},ps=(t,H)=>t===''||!H?'':R2(t/H*100),wt=(p,x)=>p===''?'':R2(p*x/100);
 function calc(H,S,w){const hw=sm(H.ww),hp=sm(H.pt),tw=sm(S.ww),tp=sm(S.pt),pw=ps(tw,hw),pp=ps(tp,hp),pq=E(S.qa)?'':ps(+S.qa,+H.qa),a=wt(pw,w[0]),b=wt(pp,w[1]),c=wt(pq,w[2]),ig=E(S.qa)?'':R2([a,b,c].reduce((x,y)=>x+(y===''?0:y),0));return{hw,hp,tw,tp,pw,pp,pq,a,b,c,ig,qg:ig===''?'':tr(ig)}}
 let qt=1;const SB=()=>C().ns[Math.min(tab,C().ns.length-1)],QD=(s,q)=>s.q[q]||={h:{ww:[],pt:[],qa:''},s:{}},SD=(d,id)=>d.s[id]||={ww:[],pt:[],qa:''};
-function numRec(){const c=C(),sb=SB(),g=sorted(c),L=[...g.M,...g.F];
+/* ===== Hide / unhide grade cells (display only) =====
+   Visibility is stored in sb.q[quarter].hid = { "<learnerId or H>|<ww|pt|qa><item>": 1 } — beside, never inside, the scores.
+   calc(), updRow(), the Final grades page, rankings, reports and imports read only the saved scores, so hiding a cell can
+   not change a total or a grade; the placeholder just conceals the number on screen and in print. */
+const HC={sel:new Set(),cc:new Set(),uc:new Set(),cs:false,mode:false,reveal:false,ctx:'',anchor:null,drag:false,base:null};
+const HC_EO='<i class="eo" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg></i>';
+const hcKey=(id,k,i)=>id+'|'+k+i,hcIds=()=>{const g=sorted(C());return[...g.M,...g.F].map(l=>l.id)};
+const hcNm={ww:'Written Works',pt:'Performance Tasks',qa:'Quarterly Assessment'},hcN=k=>k==='qa'?1:10;
+const hcLbl=(k,i)=>k==='qa'?'Quarterly Assessment':hcNm[k]+' item '+(+i+1);
+const hcCol=(k,i)=>['H',...hcIds()].map(id=>hcKey(id,k,i)),hcCat=k=>Array.from({length:hcN(k)},(_,i)=>hcCol(k,i)).flat();
+const hcIsH=(d,key)=>!!(d.hid&&d.hid[key]),hcRC=t=>{const[r,c]=t.dataset.rc.split(',').map(Number);return{r,c}};
+function hcCtx(c){const x=c.id+'|'+tab+'|'+qt;if(HC.ctx!==x){HC.ctx=x;HC.sel.clear();HC.cc.clear();HC.uc.clear();HC.anchor=null}}
+function hcCountD(d,ids){if(!d||!d.hid)return 0;const ok=new Set(['H',...ids]);return Object.keys(d.hid).filter(k=>ok.has(k.split('|')[0])).length}
+function hcTotal(){const c=C(),ok=new Set(['H',...c.learners.map(l=>l.id)]);let n=0;(c.ns||[]).forEach(sb=>Object.values(sb.q||{}).forEach(d=>{if(d&&d.hid)n+=Object.keys(d.hid).filter(k=>ok.has(k.split('|')[0])).length}));return n}
+function hcKeep(fn){const c=document.querySelector('.hcbar'),k=c&&c.closest('.card'),sl=k?k.scrollLeft:0,st=k?k.scrollTop:0,wy=window.scrollY;fn();const c2=document.querySelector('.hcbar'),k2=c2&&c2.closest('.card');if(k2){k2.scrollLeft=sl;k2.scrollTop=st}window.scrollTo(0,wy)}
+function hcSet(keys,on){const d=QD(SB(),qt),h=d.hid||(d.hid={});let n=0;keys.forEach(k=>{if(on){if(!h[k]){h[k]=1;n++}}else if(h[k]){delete h[k];n++}});if(!Object.keys(h).length)delete d.hid;HC.sel.clear();hcMenuClose();if(n)commit();hcKeep(render);
+ toast(n?(on?'Hid ':'Unhid ')+n+' cell'+(n===1?'':'s')+(on?' — scores are unchanged and still counted ✓':' — original scores restored ✓'):'Nothing to change')}
+function hcPaint(){const d=QD(SB(),qt);document.querySelectorAll('td[data-ck]').forEach(t=>t.classList.toggle('hsel',HC.sel.has(t.dataset.ck)));
+ const el=$('#hcN');if(el)el.innerHTML=hcNtext(hcCountD(d,hcIds()));const sv=[...HC.sel].filter(k=>!hcIsH(d,k)).length,sh=HC.sel.size-sv,b1=$('#hcHide'),b2=$('#hcUnh');if(b1)b1.disabled=!sv;if(b2)b2.disabled=!sh}
+const hcNtext=nh=>`<b>${HC.sel.size}</b> selected · <b>${nh}</b> hidden in this table`;
+function hcRect(a,b,add){const r0=Math.min(a.r,b.r),r1=Math.max(a.r,b.r),c0=Math.min(a.c,b.c),c1=Math.max(a.c,b.c),s=add?new Set(HC.base||[]):new Set();
+ document.querySelectorAll('td[data-ck]').forEach(t=>{const{r,c}=hcRC(t);if(r>=r0&&r<=r1&&c>=c0&&c<=c1)s.add(t.dataset.ck)});HC.sel=s;hcPaint()}
+function hcHeadSel(th,e){const m=th.dataset.hc.match(/^(ww|pt|qa)(\d+)?$/),keys=m[2]===undefined?hcCat(m[1]):hcCol(m[1],+m[2]);
+ if(e.ctrlKey||e.metaKey){const all=keys.every(x=>HC.sel.has(x));keys.forEach(x=>all?HC.sel.delete(x):HC.sel.add(x))}else HC.sel=new Set(keys);HC.anchor=null;hcPaint()}
+function hcHideSel(){if(!HC.sel.size)return toast('Select cells first: Ctrl+Click, drag, or click a column heading');const d=QD(SB(),qt);hcSet([...HC.sel].filter(k=>!hcIsH(d,k)),true)}
+function hcUnhideSel(){if(!HC.sel.size)return toast('Select the hidden cells you want to restore first');const d=QD(SB(),qt);hcSet([...HC.sel].filter(k=>hcIsH(d,k)),false)}
+function hcMode(){HC.mode=!HC.mode;hcKeep(render)}function hcReveal(){HC.reveal=!HC.reveal;hcKeep(render)}
+function hcUnhideAll(){const n=hcTotal();if(!n)return toast('No cells are hidden');if(!confirm('Unhide all '+n+' hidden cell'+(n===1?'':'s')+' in this class record (every subject and every quarter)?\n\nThe scores themselves are not changed.'))return;
+ C().ns.forEach(sb=>Object.values(sb.q||{}).forEach(d=>{if(d)delete d.hid}));HC.sel.clear();commit();hcKeep(render);toast('Unhid '+n+' cell'+(n===1?'':'s')+' — original scores restored ✓')}
+function hcBar(d,L){const nh=hcCountD(d,L.map(l=>l.id)),tot=hcTotal();
+ return `<div class="hcbar noprint"><button class="btn ${HC.mode?'y':''}" onclick="hcMode()" title="While on, clicking or dragging over cells selects them instead of typing in them">${HC.mode?'☑':'☐'} Select cells</button><button class="btn" id="hcHide" onclick="hcHideSel()">Hide Selected Cells</button><button class="btn" id="hcUnh" onclick="hcUnhideSel()">Unhide Selected Cells</button><button class="btn" onclick="hcGroupDlg()">Hide / unhide by group…</button><button class="btn ${HC.reveal?'y':''}" onclick="hcReveal()" title="Show hidden cells dimmed so you can see, select and restore them. They stay hidden in print.">👁 View Hidden Cells${HC.reveal?' (on)':''}</button><button class="btn" onclick="hcUnhideAll()" ${tot?'':'disabled'} title="Restores every hidden cell in every subject and quarter of this class">Unhide All Cells${tot?' ('+tot+')':''}</button><span class="hcn" id="hcN">${hcNtext(nh)}</span></div>
+ <div class="sub noprint" style="margin:-4px 0 8px;font-size:12px">Hiding only conceals a score on screen and in print — it stays saved and is still counted in every total and grade. Select with <b>Ctrl+Click</b>, drag, <b>Shift+Click</b> or by clicking a column heading; right-click a cell for more.</div>`}
+function hcGroupDlg(){const d=QD(SB(),qt),ids=hcIds(),tot=ids.length+1,cnt=(k,i)=>['H',...ids].filter(id=>d.hid&&d.hid[hcKey(id,k,i)]).length;
+ const cat=k=>`<div style="margin:8px 0;padding:8px 10px;border:1px solid var(--line);border-radius:10px"><label style="display:flex;gap:6px;align-items:center;font-weight:700"><input type="checkbox" class="hcgc" data-k="${k}" onchange="hcgCat(this)"> ${hcNm[k]} — whole category</label><div style="margin-top:4px">${Array.from({length:hcN(k)},(_,i)=>`<label style="display:inline-flex;gap:4px;align-items:center;font-weight:400;margin:3px 12px 3px 0"><input type="checkbox" class="hcg" data-k="${k}" data-i="${i}"> ${k==='qa'?'Quarterly Assessment':'Item '+(i+1)}${cnt(k,i)?` <span style="color:#b02a4d;font-size:11px">(${cnt(k,i)}/${tot} hidden)</span>`:''}</label>`).join('')}</div></div>`;
+ openModal(`<h3 style="margin-top:0">Hide / unhide by group</h3><p class="sub">Tick the grading items (columns) or whole categories, then choose Hide or Unhide. This applies to every learner and the Highest Possible Score cell of <b>${esc(SB().n)}</b>, quarter ${qt}. Only what you tick is changed.</p>${cat('ww')}${cat('pt')}${cat('qa')}<div style="text-align:right;margin-top:10px"><button class="btn" onclick="closeModal()">Close</button> <button class="btn" onclick="hcgApply(false)">Unhide ticked</button> <button class="btn y" onclick="hcgApply(true)">Hide ticked</button></div>`)}
+function hcgCat(cb){document.querySelectorAll('.hcg[data-k="'+cb.dataset.k+'"]').forEach(x=>x.checked=cb.checked)}
+function hcgApply(on){const keys=[...document.querySelectorAll('.hcg:checked')].flatMap(x=>hcCol(x.dataset.k,+x.dataset.i));if(!keys.length)return toast('Tick at least one item or category');closeModal();hcSet(keys,on)}
+function hcMenuClose(){const m=document.getElementById('hcMenu');if(m)m.remove()}
+function hcMenuOpen(x,y,td,th){hcMenuClose();HC.mt=Date.now();const d=QD(SB(),qt),it=[],add=(l,f)=>it.push([l,f]),sep=()=>it.push(null);let k,i=null;
+ if(td){const key=td.dataset.ck;if(!HC.sel.has(key)){HC.sel=new Set([key]);HC.anchor=hcRC(td);hcPaint()}
+  const m=key.match(/\|(ww|pt|qa)(\d+)$/);k=m[1];i=+m[2];const hd=hcIsH(d,key);add(hd?'Unhide Cell':'Hide Cell',()=>hcSet([key],!hd));
+  const sv=[...HC.sel].filter(q=>!hcIsH(d,q)),sh=[...HC.sel].filter(q=>hcIsH(d,q));
+  if(HC.sel.size>1){if(sv.length)add('Hide Selected Cells ('+sv.length+')',()=>hcSet(sv,true));if(sh.length)add('Unhide Selected Cells ('+sh.length+')',()=>hcSet(sh,false))}sep()}
+ else{const m=th.dataset.hc.match(/^(ww|pt|qa)(\d+)?$/);k=m[1];i=m[2]===undefined?null:+m[2]}
+ if(i!==null){add('Hide this column — '+hcLbl(k,i)+' (all learners)',()=>hcSet(hcCol(k,i),true));add('Unhide this column',()=>hcSet(hcCol(k,i),false));sep();add('Hide entire column '+hcColL(k,i)+' (remove it from the table)',()=>hcolApply([k+i],true,HC.cs?'subj':'q'));if(hcN(k)>1&&i<hcN(k)-1)add('Hide columns '+hcColL(k,i)+' to '+hcColL(k,hcN(k)-1)+' (remove from the table)',()=>hcolApply(Array.from({length:hcN(k)-i},(_,j)=>k+(i+j)),true,HC.cs?'subj':'q'))}
+ add('Hide entire '+hcNm[k],()=>hcSet(hcCat(k),true));add('Unhide entire '+hcNm[k],()=>hcSet(hcCat(k),false));sep();
+ add('Hide / unhide by group…',hcGroupDlg);add('Manage Hidden Columns…',hcColDlg);add('Unhide All Cells (entire class record)…',hcUnhideAll);
+ const m=document.createElement('div');m.id='hcMenu';m.setAttribute('role','menu');
+ it.forEach(v=>{if(!v){m.appendChild(document.createElement('hr'));return}const b=document.createElement('button');b.type='button';b.setAttribute('role','menuitem');b.textContent=v[0];b.onclick=()=>{hcMenuClose();v[1]()};m.appendChild(b)});
+ document.body.appendChild(m);m.style.left=Math.max(4,Math.min(x,innerWidth-m.offsetWidth-4))+'px';m.style.top=Math.max(4,Math.min(y,innerHeight-m.offsetHeight-4))+'px'}
+document.addEventListener('mousedown',e=>{if(e.button!==0||view!=='record'||!e.target.closest)return;const t=e.target;if(!t.closest('#hcMenu'))hcMenuClose();
+ if(t.classList&&t.classList.contains('hcc'))return;
+ const th=t.closest('th[data-hc]');if(th&&th.closest('table.gt')){e.preventDefault();hcHeadSel(th,e);return}
+ const td=t.closest('td[data-ck]');if(!td||!td.closest('table.gt'))return;
+ const hd=td.classList.contains('hid'),multi=e.ctrlKey||e.metaKey,sh=e.shiftKey;if(!(HC.mode||multi||sh||hd))return;
+ e.preventDefault();if(document.activeElement&&document.activeElement.blur)document.activeElement.blur();
+ const cur=hcRC(td),key=td.dataset.ck;
+ if(sh&&HC.anchor){HC.base=multi?[...HC.sel]:null;hcRect(HC.anchor,cur,multi)}
+ else if(multi){if(HC.sel.has(key))HC.sel.delete(key);else HC.sel.add(key);HC.anchor=cur;hcPaint()}
+ else{HC.sel=new Set([key]);HC.anchor=cur;HC.base=null;HC.drag=true;hcPaint()}});
+document.addEventListener('mouseover',e=>{if(!HC.drag||!HC.anchor||!e.target.closest)return;const td=e.target.closest('td[data-ck]');if(td)hcRect(HC.anchor,hcRC(td),false)});
+document.addEventListener('mouseup',()=>{HC.drag=false});
+document.addEventListener('contextmenu',e=>{if(view!=='record'||!e.target.closest)return;const th=e.target.closest('th[data-hc]'),td=e.target.closest('td[data-ck]'),T=th&&th.closest('table.gt')?th:null,D=td&&td.closest('table.gt')?td:null;if(!T&&!D)return;e.preventDefault();hcMenuOpen(e.clientX,e.clientY,D,T)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hcMenuClose()});window.addEventListener('scroll',()=>{if(Date.now()-(HC.mt||0)>300)hcMenuClose()},true);window.addEventListener('resize',hcMenuClose);
+/* ---- hide / unhide ENTIRE numbered columns (WW1-10, PT1-10, QA1). Display only: scores, highest possible scores and every
+   formula keep using ALL ten items. Stored beside the scores, per subject and quarter: sb.q[quarter].hcol = {ww5:1,...} ---- */
+const hcColL=(k,i)=>(k==='qa'?'QA':k.toUpperCase())+(+i+1);
+const hcColLblOf=key=>hcColL(key.slice(0,2),+key.slice(2));
+const hcColKeys=h=>['ww','pt','qa'].flatMap(k=>Array.from({length:hcN(k)},(_,i)=>k+i)).filter(x=>h&&h[x]);
+function hcColTh(k,i){const key=k+i;return `<th class="hch" data-hc="${key}" title="Click the number to select this column's cells (Ctrl+Click adds). Right-click for hide / unhide."><span class="hccw noprint"><input type="checkbox" class="hcc" data-col="${key}" ${HC.cc.has(key)?'checked':''} onchange="hcColTick(this)" title="Tick to select ${hcColL(k,i)} for “Hide Selected Columns”" aria-label="Select ${hcColL(k,i)} to hide"></span>${i+1}</th>`}
+function hcColTick(el){const k=el.dataset.col;if(el.checked)HC.cc.add(k);else HC.cc.delete(k);hcKeep(render)}
+function hcolApply(keys,on,scope){const c=C();if(!c||!keys.length)return;const tg=[];
+ if(scope==='all')c.ns.forEach(sb=>[1,2,3,4].forEach(q=>tg.push([sb,q])));else if(scope==='subj')[1,2,3,4].forEach(q=>tg.push([SB(),q]));else tg.push([SB(),qt]);
+ let n=0;tg.forEach(([sb,q])=>{if(!on&&!(sb.q&&sb.q[q]&&sb.q[q].hcol))return;const d=QD(sb,q),h=d.hcol||(d.hcol={});keys.forEach(k=>{if(on){if(!h[k]){h[k]=1;n++}}else if(h[k]){delete h[k];n++}});if(!Object.keys(h).length)delete d.hcol});
+ HC.cc.clear();HC.uc.clear();if(n)commit();hcKeep(render);
+ const lb=keys.map(hcColLblOf);toast(n?((on?'Hid ':'Showed ')+(lb.length>4?lb[0]+' … '+lb[lb.length-1]+' ('+lb.length+' columns)':lb.join(', '))+(scope==='q'?'':scope==='subj'?' in all quarters':' in every subject and quarter')+' — grades stay saved and counted'):'Nothing to change',4200)}
+function hcColHideSel(){if(!HC.cc.size)return toast('Tick the small box at the top of the columns you want to hide, then press Hide Selected Columns',4800);hcolApply([...HC.cc],true,HC.cs?'subj':'q')}
+function hcColUnhideSel(){if(!HC.uc.size)return;hcolApply([...HC.uc],false,HC.cs?'subj':'q')}
+function hcColChip(k){if(HC.uc.has(k))HC.uc.delete(k);else HC.uc.add(k);hcKeep(render)}
+function hcColTotal(){let n=0;const c=C();if(!c)return 0;c.ns.forEach(sb=>Object.values(sb.q||{}).forEach(d=>{if(d&&d.hcol)n+=Object.keys(d.hcol).length}));return n}
+function hcColAll(){const n=hcColTotal();if(!n)return toast('There are no hidden columns');
+ if(!confirm('Unhide all '+n+' hidden column'+(n===1?'':'s')+' in every subject and quarter of this class record?\n\nNo grade is changed — the columns simply come back.'))return;
+ C().ns.forEach(sb=>Object.values(sb.q||{}).forEach(d=>{if(d)delete d.hcol}));HC.cc.clear();HC.uc.clear();commit();hcKeep(render);toast('Unhid '+n+' column'+(n===1?'':'s'))}
+function hcColBar(d){const h=d.hcol||{},ks=hcColKeys(h),tot=hcColTotal(),nt=HC.cc.size;
+ return `<div class="hcbar hccbar noprint"><b style="font-size:12.5px">Columns</b>
+ <button class="btn" id="hccHide" onclick="hcColHideSel()">Hide Selected Columns${nt?' ('+nt+')':''}</button>
+ <button class="btn" onclick="hcColDlg()">Manage Hidden Columns${ks.length?' ('+ks.length+')':''}</button>
+ <button class="btn" id="hccUnh" onclick="hcColUnhideSel()" ${HC.uc.size?'':'disabled'}>Unhide Selected Columns${HC.uc.size?' ('+HC.uc.size+')':''}</button>
+ <button class="btn" id="hccAll" onclick="hcColAll()" ${tot?'':'disabled'}>Unhide All Columns${tot?' ('+tot+')':''}</button>
+ <label class="hcal" title="Also apply Hide / Unhide Selected Columns to the other quarters of this subject"><input type="checkbox" ${HC.cs?'checked':''} onchange="HC.cs=this.checked;hcKeep(render)"> also all quarters of this subject</label>
+ ${ks.length?`<span class="hcchips"><span class="sub" style="margin:0">Hidden in this table — click to select, then Unhide Selected Columns:</span>${ks.map(k=>`<button type="button" class="hcchip${HC.uc.has(k)?' on':''}" onclick="hcColChip('${k}')" title="Hidden column — its scores are still saved and counted">⊘ ${hcColLblOf(k)}</button>`).join('')}</span>`:'<span class="sub" style="margin:0">Tick the small box in a column heading, then press Hide Selected Columns.</span>'}</div>`}
+const hcSc=()=>{const r=document.querySelector('input[name=hcsc]:checked');return r?r.value:'q'};
+function hcDlgApply(on){const ks=[...document.querySelectorAll('.hcdk:checked')].map(x=>x.dataset.k);if(!ks.length)return toast('Tick the columns first');const sc=hcSc();closeModal();hcolApply(ks,on,sc)}
+function hcColRange(k,on){const a=+$('#hcr1'+k).value,b=+$('#hcr2'+k).value,lo=Math.min(a,b),hi=Math.max(a,b),sc=hcSc();closeModal();hcolApply(Array.from({length:hi-lo+1},(_,i)=>k+(lo+i)),on,sc)}
+function hcColCatAll(k,on){const sc=hcSc();closeModal();hcolApply(Array.from({length:hcN(k)},(_,i)=>k+i),on,sc)}
+function hcColDlg(){const d=QD(SB(),qt),h=d.hcol||{},ks=hcColKeys(h);
+ const cat=k=>{const N=hcN(k),nm=hcNm[k],nh=Array.from({length:N},(_,i)=>h[k+i]).filter(Boolean).length,op=(sel)=>Array.from({length:N},(_,i)=>`<option value="${i}" ${i===sel?'selected':''}>${hcColL(k,i)}</option>`).join('');
+  return `<div style="border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:8px 0"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>${nm}</b><span class="sub" style="margin:0">${nh} of ${N} hidden in this table</span></div>
+  <div style="display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0">${Array.from({length:N},(_,i)=>`<label style="display:flex;gap:5px;align-items:center;font-weight:${h[k+i]?700:400};color:${h[k+i]?'#b02a4d':'inherit'}"><input type="checkbox" class="hcdk" data-k="${k+i}"> ${hcColL(k,i)}${h[k+i]?' <span class="sub" style="margin:0">(hidden)</span>':''}</label>`).join('')}</div>
+  ${N>1?`<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:4px 0">Range: from <select id="hcr1${k}">${op(5)}</select> to <select id="hcr2${k}">${op(N-1)}</select><button class="btn" onclick="hcColRange('${k}',true)">Hide range</button><button class="btn" onclick="hcColRange('${k}',false)">Unhide range</button></div>`:''}
+  <div style="margin-top:4px"><button class="btn" onclick="hcColCatAll('${k}',true)">Hide all ${nm}</button> <button class="btn" onclick="hcColCatAll('${k}',false)">Unhide all ${nm}</button></div></div>`};
+ openModal(`<h3 style="margin-top:0">Manage Hidden Columns</h3><div class="sub" style="margin:0 0 6px">Hidden columns are removed from the table only. Their scores stay saved and are still counted in every total, percentage, weighted score and grade. Currently hidden here: <b>${ks.length?ks.map(hcColLblOf).join(', '):'none'}</b>.</div>
+  ${['ww','pt','qa'].map(cat).join('')}
+  <div class="sub" style="margin:8px 0 2px">Apply to:</div><div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:8px"><label style="display:flex;gap:5px;align-items:center;font-weight:400"><input type="radio" name="hcsc" value="q" ${HC.cs?'':'checked'}> this quarter of this subject</label><label style="display:flex;gap:5px;align-items:center;font-weight:400"><input type="radio" name="hcsc" value="subj" ${HC.cs?'checked':''}> all quarters of this subject</label><label style="display:flex;gap:5px;align-items:center;font-weight:400"><input type="radio" name="hcsc" value="all"> every subject and quarter</label></div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end"><button class="btn" onclick="hcDlgApply(false)">Unhide ticked</button><button class="btn y" onclick="hcDlgApply(true)">Hide ticked</button><button class="btn" onclick="closeModal();hcColAll()">Unhide All Columns (entire class record)</button><button class="btn" onclick="closeModal()">Close</button></div>`)}
+
+function numRec(){const c=C(),sb=SB(),g=sorted(c),L=[...g.M,...g.F];hcCtx(c);
  const tabs=`<div class="tabs noprint">${c.ns.map((x,i)=>`<span class="tab ${i===tab?'on':''}" onclick="tab=${i};render()">${esc(x.n)} <b title="Rename subject" onclick="event.stopPropagation();renSubj(${i})">✎</b><b title="Remove subject" onclick="event.stopPropagation();delSubj(${i})">×</b></span>`).join('')}<span class="tab" onclick="subjDlg(-1)">+ Subject</span></div><div class="tabs noprint">${[1,2,3,4].map(q=>`<span class="tab t2 ${q===qt?'on':''}" onclick="qt=${q};render()">${['1st','2nd','3rd','4th'][q-1]} Quarter</span>`).join('')}<span class="tab t2 ${qt===5?'on':''}" onclick="qt=5;render()">Final grades</span></div>`;
  const head=`<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div><span class="tag">ECR</span><h2 style="margin:2px 0">${esc(sb.n)}</h2><div class="sub" style="margin:0">${[['Written Works',0],['Performance Tasks',1],['Quarterly Assessment',2]].map(([n,k])=>`${n} <input class="wi" type="number" min="0" max="100" value="${sb.w[k]}" onchange="setW(${k},this.value)">%`).join(' · ')} ${sb.w[0]+sb.w[1]+sb.w[2]===100?'':'<b class="x">Total must be 100%</b>'} <button class="btn noprint" onclick="applyW()">Apply to all subjects in this class</button></div></div><span class="right noprint"><button class="btn g" onclick="xiOpen()" title="Upload a DepEd Class Record Excel and copy scores to matching learners">⬆ Upload Excel scores</button><button class="btn g" onclick="xpOpen()" title="Copy cells from Excel and paste them here to record Written Works, Performance Tasks and Quarterly Assessment">📋 Paste Grades from Excel</button><button class="btn" onclick="subjDlg(-1)">+ Subject</button><button class="btn" onclick="subjDlg(${tab})">Rename / weights</button><button class="btn" onclick="C().mode='desc';commit();render()">Use descriptive grading</button><button class="btn d" onclick="window.print()">Print / Export</button></span></div>`;
  if(qt===5)return `<div class="card">${head}${tabs}${finals(c,sb,L)}</div>`;
- const d=QD(sb,qt),H=d.h,ip=(k,i,v,r)=>`<td><input class="sc" inputmode="decimal" data-r="${r}" data-c="${k==='ww'?i:k==='pt'?10+i:20}" data-k="${k}" data-i="${i}" value="${esc(v??'')}" oninput="scIn(this)" onkeydown="scKey(event)" onpaste="scPaste(event)"></td>`;
- const rp=(k,r,A)=>Array.from({length:10},(_,i)=>ip(k,i,A[k][i],r)).join(''),cc=f=>`<td data-f="${f}"></td>`,ths=n=>Array.from({length:n},(_,i)=>`<th>${i+1}</th>`).join('');
- const rows=L.map((l,n)=>{const A=SD(d,l.id);return`<tr data-id="${l.id}"><td class="n">${n+1}. ${esc(l.last)}, ${esc(l.first)}</td>${rp('ww',n+1,A)}${cc('tw')}${cc('pw')}${cc('a')}${rp('pt',n+1,A)}${cc('tp')}${cc('pp')}${cc('b')}${ip('qa',0,A.qa,n+1)}${cc('pq')}${cc('c')}${cc('ig')}${cc('qg')}</tr>`}).join('');
- setTimeout(updAll);
- return `<div class="card">${head}${tabs}<p class="sub noprint">Type scores like in Excel: Enter / arrow keys move between cells, and you can paste a block copied from Excel. Initial and Quarterly Grade appear once the Quarterly Assessment score is entered. Red = score above the highest possible.</p>${L.length?`<table class="gt"><tr><th rowspan="2">Learner</th><th colspan="13">Written Works</th><th colspan="13">Performance Tasks</th><th colspan="3">Quarterly Assessment</th><th>Initial</th><th>Quarterly</th></tr><tr>${ths(10)}<th>Total</th><th>PS</th><th>WS</th>${ths(10)}<th>Total</th><th>PS</th><th>WS</th><th>1</th><th>PS</th><th>WS</th><th>Grade</th><th>Grade</th></tr><tr class="hps"><td class="n"><b>HIGHEST POSSIBLE SCORE</b></td>${rp('ww',0,H)}${cc('hw')}<td>100</td><td>${sb.w[0]}%</td>${rp('pt',0,H)}${cc('hp')}<td>100</td><td>${sb.w[1]}%</td>${ip('qa',0,H.qa,0)}<td>100</td><td>${sb.w[2]}%</td><td></td><td></td></tr>${rows}</table>`:'<p>Add learners first (Learners page).</p>'}</div>`}
+ const d=QD(sb,qt),H=d.h,hid=d.hid||{},hcl=d.hcol||{},vis=(k,i)=>!hcl[k+i],nv=k=>Array.from({length:hcN(k)},(_,i)=>i).filter(i=>vis(k,i)).length,ip=(k,i,v,r)=>{const key=hcKey(r?L[r-1].id:'H',k,i),hd=!!hid[key],cn=(hd?'hid':'')+(hd&&HC.reveal?' hrev':'')+(HC.sel.has(key)?' hsel':''),cc=k==='ww'?i:k==='pt'?10+i:20;return `<td data-ck="${key}" data-rc="${r},${cc}"${cn?` class="${cn.trim()}"`:''}${hd?' title="Hidden cell: still saved and counted. Click to select, right-click to unhide."':''}><input class="sc" inputmode="decimal" data-r="${r}" data-c="${cc}" data-k="${k}" data-i="${i}" value="${hd&&!HC.reveal?'':esc(v??'')}"${hd?' readonly tabindex="-1"':''} oninput="scIn(this)" onkeydown="scKey(event)" onpaste="scPaste(event)">${hd?HC_EO:''}</td>`};
+ const rp=(k,r,A)=>Array.from({length:10},(_,i)=>vis(k,i)?ip(k,i,A[k][i],r):'').join(''),cc=f=>`<td data-f="${f}"></td>`,ths=(n,k)=>Array.from({length:n},(_,i)=>vis(k,i)?hcColTh(k,i):'').join('');
+ const rows=L.map((l,n)=>{const A=SD(d,l.id);return`<tr data-id="${l.id}"><td class="n">${n+1}. ${esc(l.last)}, ${esc(l.first)}</td>${rp('ww',n+1,A)}${cc('tw')}${cc('pw')}${cc('a')}${rp('pt',n+1,A)}${cc('tp')}${cc('pp')}${cc('b')}${vis('qa',0)?ip('qa',0,A.qa,n+1):''}${cc('pq')}${cc('c')}${cc('ig')}${cc('qg')}</tr>`}).join('');
+ setTimeout(updAll);setTimeout(hcPaint);
+ return `<div class="card">${head}${tabs}<p class="sub noprint">Type scores like in Excel: Enter / arrow keys move between cells, and you can paste a block copied from Excel. Initial and Quarterly Grade appear once the Quarterly Assessment score is entered. Red = score above the highest possible.</p>${L.length?`${hcBar(d,L)}${hcColBar(d)}<table class="gt${HC.mode?' selmode':''}"><tr><th rowspan="2">Learner</th><th colspan="${3+nv('ww')}" class="hch" data-hc="ww" title="Click to select all Written Works cells">Written Works</th><th colspan="${3+nv('pt')}" class="hch" data-hc="pt" title="Click to select all Performance Tasks cells">Performance Tasks</th><th colspan="${2+nv('qa')}" class="hch" data-hc="qa" title="Click to select all Quarterly Assessment cells">Quarterly Assessment</th><th>Initial</th><th>Quarterly</th></tr><tr>${ths(10,'ww')}<th>Total</th><th>PS</th><th>WS</th>${ths(10,'pt')}<th>Total</th><th>PS</th><th>WS</th>${vis('qa',0)?hcColTh('qa',0):''}<th>PS</th><th>WS</th><th>Grade</th><th>Grade</th></tr><tr class="hps"><td class="n"><b>HIGHEST POSSIBLE SCORE</b></td>${rp('ww',0,H)}${cc('hw')}<td>100</td><td>${sb.w[0]}%</td>${rp('pt',0,H)}${cc('hp')}<td>100</td><td>${sb.w[1]}%</td>${vis('qa',0)?ip('qa',0,H.qa,0):''}<td>100</td><td>${sb.w[2]}%</td><td></td><td></td></tr>${rows}</table>`:'<p>Add learners first (Learners page).</p>'}</div>`}
 function updRow(t,d,w){const o=calc(d.h,SD(d,t.dataset.id),w);t.querySelectorAll('[data-f]').forEach(e=>{const v=o[e.dataset.f];e.textContent=v;e.className=e.dataset.f==='qg'?(v!==''&&v<75?'x':'b'):''})}
 function updAll(){const sb=SB(),d=QD(sb,qt),h=$('tr.hps');if(!h)return;h.querySelector('[data-f=hw]').textContent=sm(d.h.ww);h.querySelector('[data-f=hp]').textContent=sm(d.h.pt);document.querySelectorAll('.gt tr[data-id]').forEach(t=>updRow(t,d,sb.w))}
 function scIn(el){const sb=SB(),d=QD(sb,qt),k=el.dataset.k,i=+el.dataset.i,v=el.value.trim(),r=+el.dataset.r,A=r===0?d.h:SD(d,el.closest('tr').dataset.id);if(k==='qa')A.qa=v;else A[k][i]=v;const hi=k==='qa'?+d.h.qa:+d.h[k][i];el.style.background=r&&!E(v)&&hi&&+v>hi?'#fde2e4':'';commit();r===0?updAll():updRow(el.closest('tr'),d,sb.w)}
-function scKey(e){const el=e.target,r=+el.dataset.r,c=+el.dataset.c,m={Enter:[1,0],ArrowDown:[1,0],ArrowUp:[-1,0],ArrowRight:[0,1],ArrowLeft:[0,-1]}[e.key];if(!m)return;if((e.key==='ArrowRight'&&el.selectionEnd<el.value.length)||(e.key==='ArrowLeft'&&el.selectionStart>0))return;const n=document.querySelector(`input.sc[data-r="${r+m[0]}"][data-c="${c+m[1]}"]`);if(n){e.preventDefault();n.focus();n.select()}}
-function scPaste(e){const t=e.clipboardData.getData('text').replace(/\s+$/,'');if(!/[\t\n]/.test(t))return;e.preventDefault();const r0=+e.target.dataset.r,c0=+e.target.dataset.c;t.split(/\r?\n/).forEach((ln,i)=>ln.split('\t').forEach((v,j)=>{const el=document.querySelector(`input.sc[data-r="${r0+i}"][data-c="${c0+j}"]`);if(el){el.value=v.trim();scIn(el)}}))}
+function scKey(e){const el=e.target,r=+el.dataset.r,c=+el.dataset.c,m={Enter:[1,0],ArrowDown:[1,0],ArrowUp:[-1,0],ArrowRight:[0,1],ArrowLeft:[0,-1]}[e.key];if(!m)return;if((e.key==='ArrowRight'&&el.selectionEnd<el.value.length)||(e.key==='ArrowLeft'&&el.selectionStart>0))return;let rr=r+m[0],cc=c+m[1],n=document.querySelector(`input.sc[data-r="${rr}"][data-c="${cc}"]`);const mr=document.querySelectorAll('tr[data-id]').length;while(rr>=0&&rr<=mr&&cc>=0&&cc<=20&&(!n||n.closest('td').classList.contains('hid'))){rr+=m[0];cc+=m[1];n=document.querySelector(`input.sc[data-r="${rr}"][data-c="${cc}"]`)}if(n){e.preventDefault();n.focus();n.select()}}
+function scPaste(e){const t=e.clipboardData.getData('text').replace(/\s+$/,'');if(!/[\t\n]/.test(t))return;e.preventDefault();let skip=0;const r0=+e.target.dataset.r,c0=+e.target.dataset.c,cols=[...new Set([...document.querySelectorAll('input.sc[data-r="0"]')].map(x=>+x.dataset.c))].sort((x,y)=>x-y),ci=cols.indexOf(c0);t.split(/\r?\n/).forEach((ln,i)=>ln.split('\t').forEach((v,j)=>{const el=document.querySelector(`input.sc[data-r="${r0+i}"][data-c="${ci<0?c0+j:cols[ci+j]}"]`);if(el){if(el.closest('td').classList.contains('hid')){skip++;return}el.value=v.trim();scIn(el)}}));if(skip)toast(skip+' hidden cell'+(skip===1?' was':'s were')+' left unchanged — unhide to edit '+(skip===1?'it':'them'),4500)}
 function finals(c,sb,L){const F=c.shs?[['1st Semester',[1,2]],['2nd Semester',[3,4]]]:[['Final Grade',[1,2,3,4]]],qg=(l,q)=>{const d=QD(sb,q);return calc(d.h,SD(d,l.id),sb.w).qg};
  return `<table class="gt"><tr><th>Learner</th>${[1,2,3,4].map(q=>`<th>Q${q}</th>`).join('')}${F.map(f=>`<th>${f[0]}</th><th>Remark</th>`).join('')}</tr>${L.map((l,n)=>{const q=[0,1,2,3,4].map(i=>i?qg(l,i):0);return`<tr><td class="n">${n+1}. ${esc(l.last)}, ${esc(l.first)}</td>${[1,2,3,4].map(i=>`<td>${q[i]}</td>`).join('')}${F.map(f=>{const v=f[1].map(i=>q[i]),fg=v.every(x=>x!=='')?Math.round(v.reduce((a,b)=>a+b,0)/v.length):'';return`<td><b>${fg}</b></td><td class="${fg!==''&&fg<75?'x':''}">${fg===''?'':fg>=75?'PASSED':'FAILED'}</td>`}).join('')}</tr>`}).join('')}</table>`}
 function subjDlg(i){const n=i<0,u=n?{n:'',w:(S.p.dw||[25,50,25]).slice()}:C().ns[i];openModal(`<h3 style="margin-top:0">${n?'New subject':'Subject & weights'}</h3><label>Subject name<input id="sn" value="${esc(u.n)}"></label><div class="grid2" style="margin-top:8px"><label>Written Works %<input id="w0" type="number" value="${u.w[0]}"></label><label>Performance Tasks %<input id="w1" type="number" value="${u.w[1]}"></label><label>Quarterly Assessment %<input id="w2" type="number" value="${u.w[2]}"></label></div><p class="sub">Must total 100%. Your Excel uses 25 / 50 / 25.</p><div style="text-align:right">${n?'':`<button class="btn r" style="float:left" onclick="delSubj(${i})">Delete</button>`}<button class="btn" onclick="closeModal()">Cancel</button> <button class="btn y" onclick="saveSubj(${i})">Save</button></div>`)}
@@ -1769,7 +1953,7 @@ function topView(){tcFonts();tcMigrate();if(!tc.cid||!S.classes.some(c=>c.id===t
 /* ===== Version and update check =====
    When a newer index.html is uploaded to the website, devices that still hold the old copy are told to reload. Saved records
    live in the browser for the site address and are not touched by an update. */
-const APP_VERSION='2026.11.28-1';
+const APP_VERSION='2026.11.29-1';
 async function updFetchVersion(){try{const url=location.href.split('#')[0].split('?')[0],r=await fetch(url,{cache:'no-store',headers:{Range:'bytes=0-3999'}});if(!r.ok)return null;
  let txt='';if(r.body&&r.body.getReader){const rd=r.body.getReader(),x=await rd.read();txt=new TextDecoder().decode(x.value||new Uint8Array());try{rd.cancel()}catch(e){}}else txt=(await r.text()).slice(0,4000);
  const m=/<meta name="app-version" content="([^"]+)"/.exec(txt);return m?m[1]:null}catch(e){return null}}
