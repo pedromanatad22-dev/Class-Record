@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="2026.11.28-4"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="2026.12.16-1"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Auto E-Class Record 2026</title>
 <style>
 :root{--navy:#0f1f3d;--yel:#f6c23e;--grn:#1fa971;--red:#d6394a;--bg:#f4f6fb;--line:#e3e7f0;--mut:#6b7590}
@@ -149,9 +149,60 @@ table.tcr td .lnk{background:none;border:0;padding:0;font:inherit;font-weight:70
 .pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:#5b6784;cursor:pointer;border-radius:8px;padding:0}
 .pw-eye:hover{background:#eef2ff;color:#0f1f3d}.pw-eye[aria-pressed=true]{color:#0f1f3d}
 #modal .box.wide{width:min(1000px,96vw)}
+/* --- added: individual attendance % for one or more months (Monthly summary) --- */
+.ap{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.ap h4{margin:0 0 2px;font-size:15px}
+.apm{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
+.apm .tab{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:5px 11px;border:0;font:inherit;font-weight:600;color:inherit}
+.apm .tab.on{color:#fff}
+.apm .tab small{font-weight:500;font-size:10px;opacity:.75}
+.apm .tab.nd{opacity:.6}.apm .tab.on.nd{opacity:.9}
+.apt{margin-top:10px}.apt td.num,.apt th.num{text-align:right}.apt td.n{min-width:150px}
+.apt tr.apg th{text-align:left;background:#f1f4fb;color:var(--navy)}
+.apt tr.apf td{font-weight:700;background:#f7f9fd}
+.apbar{display:inline-block;vertical-align:middle;width:60px;height:7px;border-radius:4px;background:#e4e9f4;margin-left:8px;overflow:hidden}
+.apbar i{display:block;height:100%;background:var(--navy)}
+#pctPrint{display:none}
+@media print{body.pq-pct{display:block;background:#fff;margin:0}body.pq-pct aside,body.pq-pct main,body.pq-pct #modal,body.pq-pct #toast,body.pq-pct #printArea,body.pq-pct #ecrPrint,body.pq-pct #tcPrint,body.pq-pct #updBar{display:none!important}body.pq-pct #pctPrint{display:block;padding:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+/* --- added: search panel + attendance tracker --- */
+.srbar{display:flex;gap:8px;align-items:center}.srbar .sri{font-size:18px}.srbar input{flex:1;font-size:16px}
+.srr{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:8px 0;background:#fff}
+.srr.clk{cursor:pointer}.srr.clk:hover,.srr.clk:focus{border-color:var(--navy);outline:0}
+.sph{margin:16px 0 2px;display:flex;align-items:center;gap:8px}
+.sptag{display:inline-block;background:#e8edf9;color:var(--navy);border-radius:999px;padding:1px 8px;font-size:11px;font-weight:700}
+.sptx{white-space:pre-wrap;max-height:11em;overflow:auto;margin:4px 0 8px;font-size:14px}
+.srr mark{background:#ffe27a;border-radius:3px;padding:0 1px;color:inherit}
+.tkk{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr));gap:8px;margin:10px 0}
+.tkk div{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;font-size:12px}.tkk b{display:block;font-size:22px}
+.tkd{display:inline-block;width:10px;height:10px;border-radius:50%;margin:0 4px 0 8px;vertical-align:middle}td .tkd{margin-left:0;margin-right:6px}
+.tkrow-fa td{background:#fff1f1}
+.tkstrip{display:flex;flex-wrap:wrap;gap:3px}.tkstrip i{width:18px;height:18px;border-radius:4px;display:block}
+.tkwk{display:flex;gap:6px;align-items:flex-end;min-height:120px;overflow-x:auto}.tkwk div{flex:1;min-width:38px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;font-size:11px;gap:2px}.tkwk i{display:block;width:100%;background:#1d2f66;border-radius:4px 4px 0 0}
+.tkh{margin:12px 0 8px}
+.tkc a{color:var(--navy);font-weight:600}
+@media print{#pctPrint .tkpg{page-break-before:always}#pctPrint .tkpg:first-child{page-break-before:auto}#pctPrint .card{box-shadow:none;border:1px solid #ccc;margin:8px 0}}
+/* --- added: customizable dashboard --- */
+#dashGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:14px;align-items:start;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#dashGrid>.dsec{margin:0;min-width:0}#dashGrid>.wide{grid-column:1/-1}
+#dashGrid input,#dashGrid select,#dashGrid textarea{-webkit-user-select:text;user-select:text}
+.dbar{position:sticky;top:0;z-index:60;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff8dc;border:1px solid #f0d878;border-radius:12px;padding:8px 12px;margin-bottom:12px;box-shadow:0 4px 14px #0002}
+.dbar[hidden],#dashHint[hidden]{display:none}
+.dedit .dsec,.dedit .form{cursor:grab;box-shadow:0 2px 10px #1d2f6633;outline:2px dashed #b9c6e6;outline-offset:2px}.dedit .form{outline-offset:1px}
+.ddrag{position:fixed!important;z-index:9999;margin:0!important;pointer-events:none;box-shadow:0 14px 34px #0007!important;transform:scale(1.02);opacity:.96;outline:2px solid var(--yel)!important;cursor:grabbing}
+.dph{border:2px dashed #7f93c7;background:#eaf0fd;border-radius:12px;min-height:40px}
+.dsel{outline:2px solid var(--yel)}
+@media print{.dbar,#dashHint{display:none!important}}
+/* --- added: attendance notes, pictures, month history --- */
+.anm{font-size:9px;margin-left:1px;cursor:pointer;vertical-align:top}
+@media screen{.cell.ee{background:#e0f2fe;color:#0369a1}}
+@media print{.anm{display:none}}
+.anq{font-size:12px;color:#475569;font-style:italic;margin-top:2px;white-space:pre-wrap}
+.tkm{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.tkm select{width:auto}
+.lbx{position:fixed;inset:0;background:#000d;z-index:99999;display:grid;place-items:center;padding:12px}.lbx img{max-width:96vw;max-height:88vh;border-radius:8px;background:#fff}.lbx .btn{position:absolute;top:12px;right:12px}
+.atp{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}.atp img{max-height:220px;max-width:46%;border:1px solid #ccc;border-radius:6px;object-fit:contain}.atp-d{margin:8px 0;page-break-inside:avoid}
 </style></head><body>
 <aside id="side"></aside><main id="main"></main>
-<div id="modal"><div class="box" id="mbox"></div></div><div id="toast"></div><div id="printArea"></div><div id="ecrPrint"></div><div id="tcPrint"></div>
+<div id="modal"><div class="box" id="mbox"></div></div><div id="toast"></div><div id="printArea"></div><div id="ecrPrint"></div><div id="tcPrint"></div><div id="pctPrint"></div>
 <script type="text/plain" id="pdfjs-lib">/**
  * @licstart The following is the entire license notice for the
  * JavaScript code in this page
@@ -242,21 +293,21 @@ $('#modal').onclick=e=>{if(e.target.id==='modal')closeModal()};
 
 function render(){
  if(SHARE)return shareRender();if(typeof pgRefresh==='function')pgRefresh();if(scan.on||scan.starting)stopScan(true);if(ensureQR())commit();
- const nav=[['dash','Dashboard',''],['h','Teacher forms'],['learners','Learners','SF1'],['record','Class Record','ECR'],['att','Attendance','SF2'],['books','Books','SF3'],['ecrx','Class Grades Record','DepEd'],['topx','Top Students & Certificates','New'],['hb','School Handbook',''],['h','School head forms'],['soon','Promotion · Health · Report Cards','SF5-10'],['set','Settings & Profile','']];
- $('#side').innerHTML=`<div class="logo"><i>SF</i><div>E-Class Record<small>SF1–SF10 · ${esc(S.p.year)}</small></div></div>`+nav.map(n=>n[0]==='h'?`<h6>${n[1]}</h6>`:`<div class="nav ${view===n[0]?'on':''}" onclick="${n[0]==='soon'?"toast('Not included in this version')":`go('${n[0]}')`}"><span>${n[1]}</span>${n[2]?`<b>${n[2]}</b>`:''}</div>`).join('')+`<p style="font-size:11px;color:#7d8db3;margin:16px 6px">Auto-saves every change on this device. Back up weekly in Settings.<br><span id="verTag">Version 2026.11.28-4 · <a href="#" style="color:inherit" onclick="updCheck(true);return false">Check for updates</a></span></p>`;
- const c=C(),titles={dash:'Dashboard',learners:'Learners',record:'Class Record',att:'Attendance',books:'Books',ecrx:'Class Grades Record (DepEd ECR)',topx:'Top Students & Certificates',hb:'School Handbook',set:'Settings & Profile'};
+ const nav=[['dash','Dashboard',''],['srch','Search Panel','New'],['h','Teacher forms'],['learners','Learners','SF1'],['record','Class Record','ECR'],['att','Attendance','SF2'],['trk','Student Attendance Tracker','New'],['books','Books','SF3'],['ecrx','Class Grades Record','DepEd'],['topx','Top Students & Certificates','New'],['hb','School Handbook',''],['h','School head forms'],['soon','Promotion · Health · Report Cards','SF5-10'],['set','Settings & Profile','']];
+ $('#side').innerHTML=`<div class="logo"><i>SF</i><div>E-Class Record<small>SF1–SF10 · ${esc(S.p.year)}</small></div></div>`+nav.map(n=>n[0]==='h'?`<h6>${n[1]}</h6>`:`<div class="nav ${view===n[0]?'on':''}" onclick="${n[0]==='soon'?"toast('Not included in this version')":`go('${n[0]}')`}"><span>${n[1]}</span>${n[2]?`<b>${n[2]}</b>`:''}</div>`).join('')+`<p style="font-size:11px;color:#7d8db3;margin:16px 6px">Auto-saves every change on this device. Back up weekly in Settings.<br><span id="verTag">Version ${APP_VERSION} · <a href="#" style="color:inherit" onclick="updCheck(true);return false">Check for updates</a></span></p>`;
+ const c=C(),titles={dash:'Dashboard',learners:'Learners',record:'Class Record',att:'Attendance',books:'Books',ecrx:'Class Grades Record (DepEd ECR)',topx:'Top Students & Certificates',hb:'School Handbook',srch:'Search Panel',trk:'Student Attendance Tracker',set:'Settings & Profile'};
  const sel=`<select onchange="S.cur=this.value;commit();render()">${S.classes.map(k=>`<option value="${k.id}" ${k.id===S.cur?'selected':''}>${esc(k.name)}</option>`).join('')||'<option>No class yet</option>'}</select>`;
- let body=''; if(!c&&view!=='set'&&view!=='dash'&&view!=='hb')body=`<div class="card">Create a class first.<br><br><button class="btn y" onclick="newClass()">+ New class</button></div>`;
- else body=({dash,learners,record,att,books,set,hb:hbView,ecrx:ecrView,topx:topView})[view]();
- $('#main').innerHTML=`<div class="top"><h1>${titles[view]}</h1>${sel}<button class="btn y" onclick="newClass()">+ Class</button><span id="chip" class="chip"></span><button class="btn g" onclick="save(true)">💾 Save</button><button class="btn r" onclick="logout()">Log out</button></div>`+body;paintChip();
+ let body=''; if(!c&&view!=='set'&&view!=='dash'&&view!=='hb'&&view!=='srch')body=`<div class="card">Create a class first.<br><br><button class="btn y" onclick="newClass()">+ New class</button></div>`;
+ else body=({dash,learners,record,att,books,set,hb:hbView,ecrx:ecrView,topx:topView,srch:srchView,trk:tkView})[view]();
+ $('#main').innerHTML=`<div class="top"><h1>${titles[view]}</h1>${sel}<button class="btn y" onclick="newClass()">+ Class</button><span id="chip" class="chip"></span><button class="btn g" onclick="save(true)">💾 Save</button><button class="btn r" onclick="logout()">Log out</button></div>`+body;paintChip();dashInit();
 }
 function logout(){if(confirm('Log out? Your records stay saved on this device.')){save();toast('Logged out — records are saved')}}
 function newClass(){openModal(`<h3 style="margin-top:0">New class</h3><div class="grid2"><label>Grade level<select id="ng"><option>Kindergarten</option>${[1,2,3,4,5,6,7,8,9,10,11,12].map(n=>`<option>Grade ${n}</option>`).join('')}</select></label><label>Section<input id="ns" placeholder="e.g. Sampaguita"></label><label>Subject (Grade 4–12)<input id="nsub" placeholder="e.g. Contemporary Philippine Arts"></label></div><div style="margin-top:14px;text-align:right"><button class="btn" onclick="closeModal()">Cancel</button> <button class="btn y" onclick="addClass()">Save class</button></div>`)}
 function addClass(){const g=$('#ng').value,s=$('#ns').value.trim();if(!s)return toast('Enter a section');const c={id:uid(),name:g+' – '+s,grade:g,learners:[],att:{},subj:(g==='Kindergarten'?KG:G1).slice(),rec:{},books:[],mode:/^Grade ([4-9]|1[0-2])$/.test(g)?'num':'desc',shs:/^Grade 1[12]$/.test(g),ns:[{n:$('#nsub').value.trim()||'Subject 1',w:(S.p.dw||[25,50,25]).slice(),q:{}}]};S.classes.push(c);S.cur=c.id;closeModal();commit();render();toast('Class saved ✓')}
 function dashBase(){const c=C(),n=c?c.learners.length:0;
- return `<div class="hero"><small>${esc(S.p.school||'Your school')} · ${esc(S.p.year)}</small><h2>${c?esc(c.name):'No class yet'}</h2><small>Adviser: ${esc(S.p.name||'—')} · ${esc(S.p.pos)}</small><div class="stats" style="margin-top:12px"><div><b>${n}</b>Active learners</div><div><b>${c?(c.mode==='num'?c.ns.length:c.subj.length):0}</b>Learning areas</div><div><b>3</b>Terms</div></div></div>
- <div class="card"><h3 style="margin-top:0">All school forms</h3><div class="forms">${FORMS.map(f=>`<div class="form" onclick="${f[3]?`go('${f[3]}')`:"toast('Not included in this version')"}"><b>${f[0]}</b><span>${f[1]}<em>${f[2]}</em></span></div>`).join('')}</div></div>
- <div class="card"><div style="display:flex"><h3 style="margin:0">Your classes</h3><span class="right"><button class="btn y" onclick="newClass()">+ New class</button></span></div><table>${S.classes.map(k=>`<tr><td>${esc(k.name)} <span class="tag">${k.learners.length}</span></td><td style="text-align:right"><button class="btn" onclick="S.cur='${k.id}';go('learners')">Open</button> <button class="btn r" onclick="delClass('${k.id}')">🗑</button></td></tr>`).join('')||'<tr><td>No classes yet.</td></tr>'}</table></div>`}
+ return `<div class="hero dsec wide" data-sec="hero"><small>${esc(S.p.school||'Your school')} · ${esc(S.p.year)}</small><h2>${c?esc(c.name):'No class yet'}</h2><small>Adviser: ${esc(S.p.name||'—')} · ${esc(S.p.pos)}</small><div class="stats" style="margin-top:12px"><div><b>${n}</b>Active learners</div><div><b>${c?(c.mode==='num'?c.ns.length:c.subj.length):0}</b>Learning areas</div><div><b>3</b>Terms</div></div></div>
+ <div class="card dsec wide" data-sec="forms"><h3 style="margin-top:0">All school forms</h3><div class="forms">${FORMS.map(f=>`<div class="form" data-fid="${f[0]}" onclick="${f[3]?`go('${f[3]}')`:"toast('Not included in this version')"}"><b>${f[0]}</b><span>${f[1]}<em>${f[2]}</em></span></div>`).join('')}</div></div>
+ <div class="card dsec" data-sec="classes"><div style="display:flex"><h3 style="margin:0">Your classes</h3><span class="right"><button class="btn y" onclick="newClass()">+ New class</button></span></div><table>${S.classes.map(k=>`<tr><td>${esc(k.name)} <span class="tag">${k.learners.length}</span></td><td style="text-align:right"><button class="btn" onclick="S.cur='${k.id}';go('learners')">Open</button> <button class="btn r" onclick="delClass('${k.id}')">🗑</button></td></tr>`).join('')||'<tr><td>No classes yet.</td></tr>'}</table></div>`}
 function delClass(id){if(!confirm('Delete this class and all its records?'))return;S.classes=S.classes.filter(k=>k.id!==id);if(S.cur===id)S.cur=S.classes[0]?.id||null;commit();render()}
 /* learners */
 function learners(){const c=C(),g=sorted(c);const row=(l,i)=>`<tr><td>${i+1}</td><td><input value="${esc(l.last)}" placeholder="Last name" oninput="setL('${l.id}','last',this.value)"></td><td><input value="${esc(l.first)}" placeholder="First name" oninput="setL('${l.id}','first',this.value)"></td><td><input value="${esc(l.lrn)}" placeholder="LRN" oninput="setL('${l.id}','lrn',this.value)"></td><td><select onchange="setL('${l.id}','sex',this.value);render()"><option ${l.sex==='M'?'selected':''}>M</option><option ${l.sex==='F'?'selected':''}>F</option></select></td><td><input type="date" value="${l.birth||''}" onchange="setL('${l.id}','birth',this.value)"></td><td class="noprint" style="text-align:center"><input type="checkbox" ${tcPE(l)?'checked':''} onchange="tcSetPE('${l.id}',this.checked,false)" aria-label="Eligible for the Top Student Poster: ${esc(l.last)} ${esc(l.first)}"></td><td class="noprint">${avatar(l,32)} <button class="btn" onclick="openProfile('${l.id}')">Profile</button></td><td><button class="btn r" onclick="delL('${l.id}')">✕</button></td></tr>`;
@@ -271,23 +322,350 @@ function doPaste(){const sx=$('#ps').value;let n=0;$('#pt').value.split(/\r?\n/)
 function days(){const[y,m]=month.split('-').map(Number),out=[];for(let d=1;d<=new Date(y,m,0).getDate();d++){const w=new Date(y,m-1,d).getDay();if(w&&w<6)out.push([d,'SMTWTFS'[w]])}return out}
 function attGrid(){const c=C(),g=sorted(c),ALL=days(),A=(c.att[month]||={}),NC=A._nc||{},D=ALL.filter(([d])=>!NC[d]);
  const stat=l=>{const a=A[l.id]||{};let x=0,t=0,cc=0;D.forEach(([d])=>{if(a[d]==='x')x++;if(a[d]==='t')t++;if(a[d]==='c')cc++});return{x,t,cc}};
- const row=(l,i)=>{const a=A[l.id]||{};const s=stat(l);return`<tr><td class="n">${i+1}. ${esc(l.last)}, ${esc(l.first)}</td>${ALL.map(([d])=>NC[d]?'<td class="off"></td>':`<td><span class="cell ${CCLS[a[d]]||''}" onclick="tog('${l.id}',${d})">${CCH[a[d]]||''}</span></td>`).join('')}<td><b>${s.x}</b></td><td>${s.t}</td><td>${s.cc}</td></tr>`};
+ const row=(l,i)=>{const a=A[l.id]||{};const s=stat(l);return`<tr><td class="n">${i+1}. ${esc(l.last)}, ${esc(l.first)}</td>${ALL.map(([d])=>NC[d]?'<td class="off"></td>':`<td><span class="cell ${CCLS[anV(C(),month,l.id,d,a[d])]||''}" onclick="tog('${l.id}',${d})">${CCH[anV(C(),month,l.id,d,a[d])]||''}${anMark(C(),month,l.id,d,a[d])}</span></td>`).join('')}<td><b>${s.x}</b></td><td>${s.t}</td><td>${s.cc}</td></tr>`};
  const present=(L)=>D.map(([d])=>L.filter(l=>(A[l.id]||{})[d]!=='x'&&(A[l.id]||{})[d]!=='c').length),prAll=L=>{const p=present(L);let k=0;return ALL.map(([d])=>NC[d]?'':p[k++])};
  const all=[...g.M,...g.F],n=all.length,pr=present(all),tot=pr.reduce((a,b)=>a+b,0),avg=D.length?tot/D.length:0,pct=n?avg/n*100:0;
  const nm=g.M.length,nf=g.F.length,avgOf=L=>D.length?present(L).reduce((a,b)=>a+b,0)/D.length:0;
  const sm=[['Enrolment as of first Friday',nm,nf,n],['Registered learners, end of month',nm,nf,n],['Average daily attendance',avgOf(g.M).toFixed(2),avgOf(g.F).toFixed(2),avg.toFixed(2)],['% of attendance for the month',nm?(avgOf(g.M)/nm*100).toFixed(1):'0.0',nf?(avgOf(g.F)/nf*100).toFixed(1):'0.0',pct.toFixed(1)]];
  return `<div class="card"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div><span class="tag">SF2</span><h2 style="margin:2px 0">Daily Attendance</h2><div class="sub" style="margin:0">In the <b>Class?</b> row, tap a date to mark it ✓ (has class) or ✕ (no class). For learners, choose a mark below (Late, Cutting classes, Absent, Present), then tap the boxes. Tap a marked box again to clear it. With “Quick tap” a box cycles ✕ Absent → T Late → clear. The Photo cards and Scan QR tabs record the same marks.</div></div><span class="right noprint"><input type="month" value="${month}" onchange="month=this.value;render()"><button class="btn" onclick="clearMonth()">Clear month</button><button class="btn d" onclick="window.print()">Print / Export SF2</button></span></div>
  ${brushBar()}<table class="att" style="margin-top:12px"><tr><th class="n">Learner (${D.length} school days)</th>${ALL.map(d=>`<th>${d[0]}<br>${d[1]}</th>`).join('')}<th>Absent</th><th>Tardy</th><th>Cut</th></tr><tr class="cls"><td class="n"><b>Class?</b></td>${ALL.map(([d])=>`<td><span class="cell ${NC[d]?'x':'ok'}" title="${NC[d]?'No class'+calNote(d):'Has class'}" onclick="togDay(${d})">${NC[d]?'✕':'✓'}</span></td>`).join('')}<td colspan="3"></td></tr><tr><th colspan="${ALL.length+4}" style="text-align:left">Male</th></tr>${g.M.map(row).join('')}<tr><th colspan="${ALL.length+4}" style="text-align:left">Female</th></tr>${g.F.map((l,i)=>row(l,i)).join('')}<tr><td class="n"><b>Present per day</b></td>${prAll(all).map(v=>`<td><b>${v}</b></td>`).join('')}<td colspan="3"></td></tr></table></div>
- <div class="card" style="max-width:460px"><h3 style="margin-top:0">Monthly summary</h3><table><tr><th>Item</th><th>M</th><th>F</th><th>Total</th></tr>${sm.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div>`}
+ <div class="card" style="max-width:780px"><h3 style="margin-top:0">Monthly summary</h3><div style="max-width:460px"><table><tr><th>Item</th><th>M</th><th>F</th><th>Total</th></tr>${sm.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div><div id="apBox">${apHTML()}</div></div>`}
 var attBrush='cycle';
 function setBrush(v){attBrush=v;render()}
-function tog(id,d){const A=(C().att[month]||={}),a=(A[id]||={}),cur=a[d]||'';let nv;
+function tog(id,d){if(attBrush==='e'||attBrush==='n')return anBrush(id,d);const A=(C().att[month]||={}),a=(A[id]||={}),cur=a[d]||'';let nv;
  if(attBrush==='cycle')nv=({'':'x',x:'t',t:'',p:'x',c:'x'})[cur];else if(attBrush==='clear')nv='';else nv=cur===attBrush?'':attBrush;
- if(nv)a[d]=nv;else delete a[d];if(!Object.keys(a).length)delete A[id];commit();render()}
-function brushBar(){const B=[['cycle','Quick tap','✕ → T → clear'],['x','✕','Absent'],['t','T','Late'],['c','C','Cutting classes'],['p','✓','Present'],['clear','','Clear a box']];
+ if(nv)a[d]=nv;else delete a[d];if(!Object.keys(a).length)delete A[id];anDrop(C(),month,id,d,nv);commit();render()}
+function brushBar(){const B=[['cycle','Quick tap','✕ → T → clear'],['x','✕','Absent'],['t','T','Late'],['c','C','Cutting classes'],['p','✓','Present'],['e','E','Excused absence'],['n','📝','Add / view note'],['clear','','Clear a box']];
  return `<div class="noprint brush" role="group" aria-label="Mark to put in the boxes"><b>Mark:</b>${B.map(b=>`<button class="bb ${b[0]==='clear'||b[0]==='cycle'?'':'cell '+(CCLS[b[0]]||'')} ${attBrush===b[0]?'on':''}" aria-pressed="${attBrush===b[0]}" onclick="setBrush('${b[0]}')">${b[1]?`<span class="bs">${b[1]}</span> `:''}${b[2]}</button>`).join('')}</div>`}
 function togDay(d){const A=(C().att[month]||={}),nc=(A._nc||={});if(nc[d])delete nc[d];else nc[d]=1;commit();render()}
 function clearMonth(){if(confirm('Clear all attendance for this month?')){const nc=(C().att[month]||{})._nc;C().att[month]=nc?{_nc:nc}:{};commit();render()}}
+/* ===== Added: individual attendance % for one or more selected months (inside the Monthly summary) =====
+   Read-only. It uses the same records as the SF2 grid, c.att[YYYY-MM][learnerId][day], and the same "Class?" (_nc) days.
+   Nothing new is stored in the class data; only the chosen months are remembered in this browser. */
+var apSel=(function(){try{const a=JSON.parse(localStorage.getItem('ecr-ap-months')||'null');return Array.isArray(a)?a.filter(x=>/^\d{4}-\d{2}$/.test(x)):null}catch(e){return null}})();
+function apLabel(ym){return new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleDateString(undefined,{month:'short',year:'numeric'})}
+function apMonths(c){const s=new Set(),o=PHCAL.open,z=PHCAL.close,ey=+z.slice(0,4),em=+z.slice(5,7);let y=+o.slice(0,4),m=+o.slice(5,7);
+ while(y<ey||(y===ey&&m<=em)){s.add(y+'-'+String(m).padStart(2,'0'));if(++m>12){m=1;y++}}
+ Object.keys(c.att||{}).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k))s.add(k)});s.add(month);return[...s].sort()}
+function apEff(c){const all=apMonths(c);return apSel===null?[month]:[...new Set(apSel.filter(x=>all.includes(x)))].sort()}
+function apHasData(A){return Object.keys(A).some(k=>k==='_nc'?Object.keys(A._nc||{}).length>0:Object.keys(A[k]||{}).length>0)}
+/* the built-in school calendar (holidays, opening and closing dates) only covers its own school year; other years use the teacher's own "No class" marks */
+function apCal(iso){const k=ym=>{const y=+ym.slice(0,4),m=+ym.slice(5,7);return m>=6?y:y-1};return k(iso.slice(0,7))===k(PHCAL.open.slice(0,7))?calInfo(iso):null}
+function apMarked(A,d){return Object.keys(A).some(k=>k!=='_nc'&&A[k]&&A[k][d])}
+/* class days of one month: weekdays only, not marked "No class", not after today, not outside the school year (unless attendance was recorded that day) */
+function apDays(c,ym){const A=c.att[ym]||{},NC=A._nc||{},today=todayISO(),y=+ym.slice(0,4),m=+ym.slice(5,7),out=[];
+ for(let d=1,n=new Date(y,m,0).getDate();d<=n;d++){const w=new Date(y,m-1,d).getDay();if(!w||w>5||NC[d])continue;
+  const iso=ym+'-'+String(d).padStart(2,'0');if(iso>today)continue;
+  const ci=apCal(iso);if(ci&&!apMarked(A,d))continue;out.push(d)}
+ return out}
+function apCalc(c,sel){const g=sorted(c),all=[...g.M,...g.F],per=[],skip=[],use=[];let total=0,hol=0;
+ [...new Set(sel)].sort().forEach(ym=>{const A=c.att[ym]||{};if(!apHasData(A)){skip.push(ym);return}
+  const D=apDays(c,ym);per.push([ym,D.length]);total+=D.length;if(D.length)use.push([ym,D]);});
+ const R={};all.forEach(l=>{let p=0,x=0,t=0,k=0;
+  use.forEach(([ym,D])=>{const a=(c.att[ym]||{})[l.id]||{};D.forEach(d=>{const v=a[d];if(v==='x')x++;else if(v==='c')k++;else{p++;if(v==='t')t++}})});
+  R[l.id]={p,x,t,c:k}});
+ return{g,all,total,per,skip,hol,R}}
+function apTable(c,sel,pr){
+ const r=apCalc(c,sel),fp=v=>v===null?'—':v.toFixed(1)+'%',pc=p=>r.total?p/r.total*100:null;
+ const info=`<div class="sub" style="margin:8px 0 0"><b>${r.total}</b> class day${r.total===1?'':'s'} counted${r.per.length?': '+r.per.map(([ym,n])=>apLabel(ym)+' ('+n+')').join(', '):''}.</div>`;
+ const warn=pr?'':(r.skip.length?`<div class="smsg warn" style="margin:8px 0 0">No attendance has been recorded for ${r.skip.map(apLabel).join(', ')}, so ${r.skip.length===1?'that month was':'those months were'} left out of the percentages.</div>`:'');
+ if(!r.total)return info+warn+`<div class="sub" style="margin-top:8px">There are no class days to count in the selected month${sel.length>1?'s':''} yet.</div>`;
+ const row=(l,i)=>{const s=r.R[l.id],v=pc(s.p);return`<tr><td class="n">${i+1}. ${esc(l.last)}, ${esc(l.first)}</td><td class="num">${s.p}</td><td class="num">${s.t}</td><td class="num">${s.x}</td><td class="num">${s.c}</td><td class="num"><b>${fp(v)}</b><span class="apbar"><i style="width:${v===null?0:Math.max(0,Math.min(100,v))}%"></i></span></td></tr>`};
+ const avg=L=>L.length?fp(L.reduce((a,l)=>a+r.R[l.id].p,0)/(L.length*r.total)*100):'—',fr=(t,L)=>L.length?`<tr class="apf"><td class="n">${t}</td><td colspan="4"></td><td class="num">${avg(L)}</td></tr>`:'';
+ const grp=(t,L)=>L.length?`<tr class="apg"><th colspan="6">${t}</th></tr>${L.map(row).join('')}`:'';
+ return info+warn+`<table class="apt"><tr><th class="n">Learner</th><th class="num">Present</th><th class="num">Late</th><th class="num">Absent</th><th class="num">Cut</th><th class="num">Attendance %</th></tr>${grp('Male',r.g.M)}${grp('Female',r.g.F)}${fr('Male average',r.g.M)}${fr('Female average',r.g.F)}${fr('All learners',r.all)}</table>
+ <div class="sub" style="margin:6px 0 0">Attendance % = days present ÷ class days × 100, combined across the selected months. Late days count as present, as in the SF2 grid. Cut = cutting classes, counted as absent.</div>`}
+function apHTML(){const c=C();if(!c)return'';const all=apMonths(c),sel=apEff(c),on=new Set(sel);
+ const chips=all.map(ym=>{const has=apHasData(c.att[ym]||{}),n=has?apDays(c,ym).length:0,t=has?n+' day'+(n===1?'':'s'):'no records';
+  return`<button type="button" class="tab ${on.has(ym)?'on':''} ${has?'':'nd'}" data-m="${ym}" aria-pressed="${on.has(ym)}" title="${has?t+' counted':'No attendance recorded for this month yet'}" onclick="apToggle('${ym}')">${apLabel(ym)}<small>${t}</small></button>`}).join('');
+ return`<div class="ap"><h4>Individual attendance %</h4><div class="sub" style="margin:0">Tap one month, or as many months as you need. Percentages update right away and combine all selected months.</div>
+ <div class="apm noprint" role="group" aria-label="Months to include">${chips}</div>
+ <div class="noprint" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" onclick="apAll()">Select all months</button><button class="btn" onclick="apNone()">Clear selection</button><button class="btn d" onclick="apPrint()" ${sel.length?'':'disabled'}>🖨 Print this list</button></div>
+ ${sel.length?apTable(c,sel,false):'<div class="sub" style="margin-top:10px">Select at least one month to see each learner’s attendance percentage.</div>'}</div>`}
+function apPaint(){const e=$('#apBox');if(e)e.innerHTML=apHTML()}
+function apSave(){try{localStorage.setItem('ecr-ap-months',JSON.stringify(apSel))}catch(e){}}
+function apToggle(ym){const c=C(),s=new Set(apEff(c));s.has(ym)?s.delete(ym):s.add(ym);apSel=[...s].sort();apSave();apPaint();const b=document.querySelector('#apBox [data-m="'+ym+'"]');if(b)b.focus()}
+function apAll(){apSel=apMonths(C());apSave();apPaint()}
+function apNone(){apSel=[];apSave();apPaint()}
+function apPrint(){const c=C(),sel=c?apEff(c):[],box=$('#pctPrint');if(!c||!sel.length||!box)return;
+ box.innerHTML=`<h2 style="margin:0 0 4px">Individual attendance percentage</h2><div style="margin:0 0 8px;color:#444">${esc((S.p&&S.p.school)||'')}${S.p&&S.p.school?' · ':''}${esc(c.name)} · ${sel.map(apLabel).join(', ')}</div>`+apTable(c,sel,true);
+ document.body.classList.add('pq-pct');setTimeout(()=>window.print(),250)}
+window.addEventListener('afterprint',()=>{document.body.classList.remove('pq-pct');const b=$('#pctPrint');if(b)b.innerHTML=''});
+/* ===== Added: Search Panel + Individual / Multiple Student Attendance Tracker =====
+   Both read the records already in the app (learners, c.att, violation records, the uploaded handbook index). Nothing in the saved data is changed. */
+const SPN=s=>String(s==null?'':s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+function spRx(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+function spToks(q){return SPN(q).split(/[^a-z0-9]+/).filter(Boolean)}
+function spHi(text,T){const s=String(text==null?'':text);if(!T.length)return esc(s);const re=new RegExp('('+T.map(spRx).join('|')+')','gi');return s.split(re).map((x,i)=>i%2?'<mark>'+esc(x)+'</mark>':esc(x)).join('')}
+function spSec(c){return c.grade&&String(c.name).indexOf(c.grade)===0?String(c.name).slice(c.grade.length).replace(/^\s*[–-]\s*/,''):c.name}
+var SPS={q:'',cat:'all',lim:15};
+function spHbOn(){return !!(S.hb&&typeof hbReady!=='undefined'&&hbReady&&hbReady.id===S.hb.id)}
+function spStu(T,q){const out=[],full=SPN(q).trim();if(!T.length)return out;
+ S.classes.forEach(c=>c.learners.forEach(l=>{const a=SPN(l.last+' '+l.first),b=SPN(l.first+' '+l.last),id=SPN(l.lrn),hay=a+' '+b+' '+id+' '+SPN(c.name);
+  if(!T.every(t=>hay.includes(t)))return;let sc=0;if(a===full||b===full)sc+=100;
+  const words=(a+' '+id).split(/[^a-z0-9]+/);T.forEach(t=>{sc+=words.includes(t)?10:words.some(w=>w.startsWith(t))?6:1});if(a.startsWith(T[0]))sc+=5;
+  out.push({c,l,sc})}));
+ return out.sort((x,y)=>y.sc-x.sc||(x.l.last+x.l.first).localeCompare(y.l.last+y.l.first))}
+function spVioT(T){return VIO_TYPES.filter(t=>{const h=SPN(t);return T.every(k=>h.includes(k))})}
+function spVioR(T){return allVios().filter(o=>{const v=o.v,h=SPN([v.type,v.desc,v.action,v.status,o.l.last,o.l.first].join(' '));return T.every(k=>h.includes(k))}).sort((a,b)=>String(b.v.date||'').localeCompare(String(a.v.date||'')))}
+function spHb(T){const X=hbReady,out=[],seen=new Set();if(!X||!T.length)return{list:[],partial:false};
+ X.P.forEach(p=>{const k=p.p+':'+p.a;if(seen.has(k))return;const tx=SPN(p.text),hd=SPN([p.chap,p.art,p.at,p.sec,p.st,p.head].join(' '));let hit=0,sc=0;
+  T.forEach(t=>{const a=tx.includes(t),b=hd.includes(t);if(a||b){hit++;sc+=(b?4:0)+(a?(new RegExp('\\b'+spRx(t)+'\\b').test(tx)?3:1):0)}});
+  if(hit){seen.add(k);out.push({p,hit,sc})}});
+ let list=out.filter(o=>o.hit===T.length),partial=false;
+ if(!list.length&&T.length>1){list=out.filter(o=>o.hit>=Math.ceil(T.length/2));partial=list.length>0}
+ return{list:list.sort((a,b)=>b.hit-a.hit||b.sc-a.sc||a.p.p-b.p.p),partial}}
+function spLoc(p){return[p.chap,[p.art,p.at].filter(Boolean).join(' – '),[p.sec,p.st].filter(Boolean).join(' – '),p.head].filter(Boolean).join(' › ')}
+function spIsRule(p){return/^rule/i.test(p.sec||'')||HB_OFF.test(p.text)||/rule|regulation|conduct|polic|code of|uniform|dress|attendance/i.test([p.chap,p.at,p.st,p.head].join(' '))}
+function spCatOf(p){return p.at||p.chap||p.head||'General rules'}
+function spOpenStu(cid,id){if(S.cur!==cid){S.cur=cid;commit();render()}openProfile(id)}
+function spStuCard(o,T){const l=o.l,c=o.c;return`<div class="srr clk" tabindex="0" role="button" onclick="spOpenStu('${c.id}','${l.id}')" onkeydown="if(event.key==='Enter')spOpenStu('${c.id}','${l.id}')"><b>${spHi(l.last+', '+l.first,T)}</b><div class="sub" style="margin:2px 0 0">Student ID (LRN): ${spHi(l.lrn||'—',T)} · Grade level: ${esc(c.grade||'—')} · Section: ${esc(spSec(c))}</div></div>`}
+function spHbCard(o,T,rule){const p=o.p,loc=spLoc(p);return`<div class="srr"><div class="sub" style="margin:0 0 2px">${rule?'<span class="sptag">'+esc(spCatOf(p))+'</span> ':''}<b>Page ${p.p}</b>${loc?' · '+esc(loc):''}</div><div class="sptx">${spHi(p.text,T)}</div><button class="btn" onclick="hbOpen({page:${p.p}})">Open handbook page ${p.p}</button></div>`}
+function spVioTCard(t,T){const n=allVios().filter(o=>o.v.type===t).length,H=spHbOn()?spHb(spToks(t)).list.slice(0,2):[];
+ return`<div class="srr"><b>${spHi(t,T)}</b><div class="sub" style="margin:2px 0 6px">${n} recorded case${n===1?'':'s'} in your classes</div>${spHbOn()?(H.length?H.map(o=>`<div class="sub" style="margin:4px 0"><b>Related handbook policy · page ${o.p.p}</b>${spLoc(o.p)?' · '+esc(spLoc(o.p)):''}<div class="sptx" style="max-height:6em">${esc(o.p.text)}</div><button class="btn" onclick="hbOpen({page:${o.p.p}})">Open page ${o.p.p}</button></div>`).join(''):'<div class="sub" style="margin:0">No related handbook provision was found.</div>'):'<div class="sub" style="margin:0">Upload the handbook to see related policies and consequences.</div>'}</div>`}
+function spVioRCard(o,T){const v=o.v,l=o.l;return`<div class="srr clk" tabindex="0" role="button" onclick="spOpenStu('${o.c.id}','${l.id}')" onkeydown="if(event.key==='Enter')spOpenStu('${o.c.id}','${l.id}')"><b>${spHi(v.type,T)}</b> <span class="sub" style="margin:0">· ${esc(l.last+', '+l.first)} · ${esc(fmtDate(v.date))} · ${esc(v.status||'Under Review')}</span><div style="margin-top:4px"><b>Description:</b> ${spHi(v.desc||'—',T)}</div><div><b>Action taken:</b> ${spHi(v.action||'—',T)}</div></div>`}
+function spSugg(q){const T=spToks(q),out=[],seen=new Set();if(!T.length)return out;const add=(t,k)=>{const key=SPN(t);if(!t||seen.has(key))return;seen.add(key);out.push([t,k])};
+ spStu(T,q).slice(0,3).forEach(o=>add(o.l.last+', '+o.l.first,'Student'));spVioT(T).slice(0,2).forEach(t=>add(t,'Violation'));
+ if(spHbOn()){const hs=new Set();hbReady.P.forEach(p=>{[p.at,p.st,p.head].forEach(h=>{if(h&&h.length<70&&T.every(k=>SPN(h).includes(k)))hs.add(h)})});[...hs].slice(0,3).forEach(h=>add(h,'Handbook'))}
+ return out.slice(0,7)}
+function spSuggHTML(){const q=SPS.q.trim(),L=spSugg(q).filter(x=>SPN(x[0])!==SPN(q));return L.length?`<div class="sub" style="margin:8px 0 2px">Suggestions</div><div class="apm" style="margin:0">${L.map(x=>`<button type="button" class="tab" data-t="${esc(x[0])}" onclick="spPick(this.dataset.t)" style="border:0;font:inherit">${esc(x[0])} <small style="opacity:.7">${x[1]}</small></button>`).join('')}</div>`:''}
+function spSection(title,items,key,render){if(!items.length)return'';const all=SPS.cat==='all',lim=all?4:SPS.lim,more=items.length>lim;
+ return`<h4 class="sph">${title} <span class="sptag">${items.length}</span></h4>${items.slice(0,lim).map(render).join('')}${more?(all?`<button class="btn" onclick="spCat('${key}')">See all ${items.length}</button>`:`<button class="btn" onclick="SPS.lim+=15;spPaint()">Show more</button>`):''}`}
+function spRes(){const q=SPS.q.trim();
+ if(!q)return`<div class="card"><b>What can I search?</b><div class="sub" style="margin:6px 0 0">Students by first, last or full name (partial words work) or LRN · violation types and recorded cases · the School Handbook · school rules and regulations.<br>${S.hb?(spHbOn()?'Handbook ready: '+esc(S.hb.name):'Loading the handbook…'):'No handbook uploaded yet, so handbook and rule searches are empty.'}</div>${S.hb?'':'<div style="margin-top:8px"><button class="btn y" onclick="go(\'hb\')">Upload handbook</button></div>'}</div>`;
+ const T=spToks(q);if(!T.length)return`<div class="card">Type letters or numbers to search.</div>`;
+ const w=c=>SPS.cat==='all'||SPS.cat===c,hbOn=spHbOn();
+ if(S.hb&&!hbOn&&!hbLoading&&(SPS.cat!=='stu'))hbLoad().then(()=>{if(view==='srch')spPaint()}).catch(()=>{});
+ const stu=w('stu')?spStu(T,q):[],vt=w('vio')?spVioT(T):[],vr=w('vio')?spVioR(T):[];
+ const H=hbOn&&(w('hb')||w('rul'))?spHb(T):{list:[],partial:false};
+ const rules=w('rul')?H.list.filter(o=>spIsRule(o.p)):[],hbl=w('hb')?(SPS.cat==='hb'?H.list:H.list.filter(o=>!spIsRule(o.p))):[];
+ let h=spSection('Students',stu,'stu',o=>spStuCard(o,T))+spSection('Violations',vt,'vio',t=>spVioTCard(t,T))+spSection('Recorded violation cases',vr,'vio',o=>spVioRCard(o,T))+spSection('Handbook',hbl,'hb',o=>spHbCard(o,T,false))+spSection('School rules and regulations',rules,'rul',o=>spHbCard(o,T,true));
+ if(H.partial&&h)h=`<div class="sub" style="margin:8px 0 0">No handbook text contains every word, so the closest partial matches are shown.</div>`+h;
+ if((w('hb')||w('rul'))&&!S.hb)h+=`<div class="card" style="margin-top:10px">No handbook has been uploaded, so handbook and school-rule results are not available. <button class="btn y" onclick="go('hb')">Go to School Handbook</button></div>`;
+ else if((w('hb')||w('rul'))&&S.hb&&!hbOn)h+=`<div class="sub" style="margin:10px 0">Loading the handbook on this device…</div>`;
+ if(!stu.length&&!vt.length&&!vr.length&&!hbl.length&&!rules.length&&!(S.hb&&!hbOn))h=`<div class="card" style="margin-top:10px"><b>No results for “${esc(q)}”.</b><div class="sub" style="margin:6px 0 0">Try a shorter word or another spelling, use fewer keywords, or pick a different category.</div></div>`+h;
+ return h}
+function spTabs(){return[['all','All'],['stu','Students'],['vio','Violations'],['hb','Handbook'],['rul','School Rules']].map(t=>`<button type="button" role="tab" aria-selected="${SPS.cat===t[0]}" class="tab ${SPS.cat===t[0]?'on':''}" onclick="spCat('${t[0]}')" style="border:0;font:inherit">${t[1]}</button>`).join('')}
+function spPaint(){const r=$('#spRes'),s=$('#spSug'),t=$('#spTabs');if(r)r.innerHTML=spRes();if(s)s.innerHTML=spSuggHTML();if(t)t.innerHTML=spTabs()}
+function spIn(v){SPS.q=v;SPS.lim=15;clearTimeout(spIn.t);spIn.t=setTimeout(spPaint,90)}
+function spCat(k){SPS.cat=k;SPS.lim=15;spPaint()}
+function spClear(){SPS.q='';SPS.lim=15;const i=$('#spq');if(i){i.value='';i.focus()}spPaint()}
+function spPick(t){SPS.q=t;const i=$('#spq');if(i)i.value=t;spPaint()}
+function srchView(){if(S.hb&&!spHbOn()&&!hbLoading)hbLoad().then(()=>{if(view==='srch')spPaint()}).catch(()=>{});
+ return`<div class="card"><div class="srbar"><span class="sri" aria-hidden="true">🔍</span><input id="spq" type="text" autocomplete="off" spellcheck="false" placeholder="Search students, violations, handbook, school rules…" aria-label="Search" value="${esc(SPS.q)}" oninput="spIn(this.value)"><button class="btn" onclick="spClear()">✕ Clear</button></div><div class="tabs" id="spTabs" role="tablist" aria-label="Search category" style="margin-top:10px">${spTabs()}</div><div id="spSug">${spSuggHTML()}</div></div><div id="spRes">${spRes()}</div>`}
+
+/* ===== Added: attendance notes, excused absences and picture attachments =====
+   An absence is still recorded as ✕ in the SF2 grid. "Excused", the reason, the notes and the pictures are kept beside it in c.an[YYYY-MM][learnerId][day].
+   Pictures are compressed and kept on this device (same private storage as violation photos); the record keeps only a small entry for each. Every change is logged. */
+const AN_REASONS=['Sick / Medical Reasons','Family Emergency','Personal Reasons','Official School Activity','Other'];
+const AF_ST=[['p','Present'],['x','Absent'],['e','Excused'],['t','Late'],['c','Cut classes'],['','Not marked']];
+var AF=null,afKeys=false;
+const anWho=()=>(S.p&&S.p.name)||'Teacher',anNow=()=>new Date().toISOString();
+function anFmt(iso){try{return new Date(iso).toLocaleString(undefined,{dateStyle:'medium',timeStyle:'short'})}catch(e){return iso||''}}
+function anGet(c,ym,id,d){const m=c.an&&c.an[ym],a=m&&m[id];return(a&&a[d])||null}
+function anHas(r){return!!(r&&(r.ex||r.reason||r.note||(r.pics&&r.pics.length)))}
+function anV(c,ym,id,d,v){const r=anGet(c,ym,id,d);return v==='x'&&r&&r.ex?'e':(v||'')}
+function anMark(c,ym,id,d,v){const r=anGet(c,ym,id,d);if(!r)return'';const s=(v==='x'&&r.ex?'E':'')+(r.note||r.reason?'📝':'')+(r.pics&&r.pics.length?'📎':'');return s?`<sup class="anm" title="View details" onclick="event.stopPropagation();attOpen('${id}','${ym}',${d})">${s}</sup>`:''}
+function anRec(c,ym,id,d){c.an=c.an||{};const m=(c.an[ym]=c.an[ym]||{}),a=(m[id]=m[id]||{});return a[d]=a[d]||{pics:[],hist:[],by:anWho(),at:anNow()}}
+function anLog(r,w,old){r.hist=r.hist||[];const h={at:anNow(),by:anWho(),w};if(old)h.old=String(old).slice(0,400);r.hist.push(h);if(r.hist.length>60)r.hist.splice(0,r.hist.length-60);r.upd=anNow();r.updBy=anWho()}
+function anPrune(c,ym,id,d){const r=anGet(c,ym,id,d);if(!r||anHas(r)||(r.hist&&r.hist.length))return;const m=c.an[ym],a=m[id];delete a[d];if(!Object.keys(a).length)delete m[id];if(!Object.keys(m).length)delete c.an[ym];if(!Object.keys(c.an).length)delete c.an}
+/* grid: changing a status away from an excused absence is logged, never silent */
+function anDrop(c,ym,id,d,nv){const r=anGet(c,ym,id,d);if(r&&r.ex&&nv!=='x'){r.ex=false;anLog(r,'Excused flag removed (status changed in the attendance grid)')}}
+function anBrush(id,d){const c=C();if(attBrush==='n')return attOpen(id,month,d);
+ const A=(c.att[month]||={}),a=(A[id]||={}),r0=anGet(c,month,id,d);
+ if(a[d]==='x'&&r0&&r0.ex){delete a[d];if(!Object.keys(a).length)delete A[id];r0.ex=false;anLog(r0,'Excused absence cleared');anPrune(c,month,id,d);commit();render();return}
+ a[d]='x';const r=anRec(c,month,id,d);r.ex=true;anLog(r,'Marked excused');commit();render();attOpen(id,month,d)}
+function attOpen(id,ym,d){const c=C(),l=c.learners.find(x=>x.id===id);if(!l)return;const r=anGet(c,ym,id,d)||{},v=((c.att[ym]||{})[id]||{})[d]||'';
+ AF={id,ym,d,st:v==='x'&&r.ex?'e':v,reason:r.reason||'',rdet:r.rdet||'',note:r.note||'',sub:r.sub||'',keep:(r.pics||[]).map(p=>({...p})),staged:[],drop:[]};
+ openModal(afHTML());$('#mbox').style.width='min(540px,95vw)';vpFill();afBind()}
+function afBind(){if(afKeys)return;afKeys=true;document.addEventListener('keydown',e=>{if(e.key==='Escape'){const b=$('#lbx');if(b)b.remove()}})}
+function afLbl(k){const f=AF_ST.find(x=>x[0]===k);return f?f[1]:'Not marked'}
+function afHTML(){const F=AF,c=C(),l=c.learners.find(x=>x.id===F.id),r=anGet(c,F.ym,F.id,F.d)||{},dt=F.ym+'-'+String(F.d).padStart(2,'0'),n=F.keep.length+F.staged.length,abs=['x','e','c'].includes(F.st),h=(r.hist||[]).slice().reverse();
+ return`<div style="max-height:82vh;overflow:auto;padding-right:2px"><h3 style="margin:0 0 2px">Attendance details</h3><div class="sub" style="margin:0 0 8px"><b>${esc(l.last+', '+l.first)}</b> · ${esc(fmtDate(dt))} (${TK_DOW[new Date(dt+'T00:00:00Z').getUTCDay()]})</div>
+ <label>Attendance status<select id="afSt" onchange="afSnap();AF.st=this.value;afPaint()">${AF_ST.map(([k,t])=>`<option value="${k}" ${F.st===k?'selected':''}>${t}</option>`).join('')}</select></label>
+ <div id="afAbs" ${abs?'':'hidden'}><label>Reason for absence<select id="afRs" onchange="afSnap();afPaint()"><option value="">Choose a reason (optional)</option>${AN_REASONS.map(x=>`<option ${F.reason===x?'selected':''}>${x}</option>`).join('')}</select></label>
+ ${F.reason==='Other'?`<label>Please describe<input id="afRd" type="text" maxlength="120" value="${esc(F.rdet)}"></label>`:'<input id="afRd" type="hidden" value="">'}</div>
+ ${F.st==='e'?`<label>Date the excuse was submitted (optional)<input id="afSub" type="date" value="${esc(F.sub)}"></label>`:''}
+ <label>Teacher’s notes<textarea id="afNote" rows="3" maxlength="1000" placeholder="Example: Student was absent due to fever. Parent informed the adviser.">${esc(F.note)}</textarea></label>
+ <div class="vp-box"><div><b>Pictures</b> <span class="sub" style="margin:0">(optional · medical certificate, excuse letter, screenshot… · up to ${VP_MAX} · ${n} added)</span></div>
+ <div class="vp-grid">${F.keep.map((p,i)=>`<div class="vp-item"><img class="vp-th" data-vp="${p.id}" src="${VP_BLANK}" alt="Picture ${i+1}" onclick="afLb('${p.id}')"><button class="vp-x" onclick="afDrop('${p.id}')" aria-label="Remove picture ${i+1}">✕</button></div>`).join('')}${F.staged.map((p,i)=>`<div class="vp-item"><img class="vp-th" src="${p.url}" alt="New picture ${i+1}" onclick="afLbU(this.src)"><span class="vp-new">new</span><button class="vp-x" onclick="afUnstage('${p.id}')" aria-label="Remove new picture ${i+1}">✕</button></div>`).join('')}</div>
+ <button class="btn" onclick="$('#afFile').click()" ${n>=VP_MAX?'disabled':''}>🖼 Upload picture</button> <button class="btn" onclick="$('#afCam').click()" ${n>=VP_MAX?'disabled':''}>📷 Take photo</button>
+ <input id="afFile" type="file" accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp" multiple hidden onchange="afStage(this)" aria-label="Upload pictures"><input id="afCam" type="file" accept="image/*" capture="environment" hidden onchange="afStage(this)" aria-label="Take a photo">
+ <div id="afMsg" class="smsg bad" hidden></div><div class="sub" style="margin:6px 0 0">Tap a picture to enlarge it. Pictures stay on this device and are never put on a public web address.</div></div>
+ ${r.at?`<div class="sub" style="margin:8px 0 0">Recorded by <b>${esc(r.by||'')}</b> · ${esc(anFmt(r.at))}${r.upd?`<br>Last updated by <b>${esc(r.updBy||'')}</b> · ${esc(anFmt(r.upd))}`:''}</div>`:''}
+ ${h.length?`<details style="margin-top:6px"><summary class="sub" style="cursor:pointer;margin:0">Change history (${h.length})</summary>${h.map(x=>`<div class="sub" style="margin:4px 0">${esc(anFmt(x.at))} · ${esc(x.by||'')} · ${esc(x.w)}${x.old?`<div class="anq">Before: “${esc(x.old)}”</div>`:''}</div>`).join('')}</details>`:''}
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;flex-wrap:wrap"><button class="btn" onclick="afCancel()">Cancel</button><button class="btn y" id="afGo" onclick="afSave()">Save</button></div></div>`}
+function afPaint(){$('#mbox').innerHTML=afHTML();vpFill()}
+function afSnap(){if(!AF||!$('#afNote'))return;AF.reason=$('#afRs')?$('#afRs').value:AF.reason;AF.rdet=$('#afRd')?$('#afRd').value:AF.rdet;AF.note=$('#afNote').value;if($('#afSub'))AF.sub=$('#afSub').value}
+function afMsg(t){const e=$('#afMsg');if(!e)return toast(t);e.textContent=t;e.hidden=false}
+async function afStage(inp){const files=[...inp.files];inp.value='';if(!files.length||!AF)return;afSnap();const bad=[];
+ for(const f of files){if(AF.keep.length+AF.staged.length>=VP_MAX){bad.push('Only '+VP_MAX+' pictures can be attached to one record.');break}
+  if(!/^image\/(jpeg|png|webp)$/.test(f.type||'')&&!/\.(jpe?g|png|webp)$/i.test(f.name||'')){bad.push('“'+(f.name||'file')+'” is not a JPG, PNG or WEBP picture.');continue}
+  try{const r=await vpCompress(f);AF.staged.push({id:uid(),blob:r.blob,url:URL.createObjectURL(r.blob),name:r.name,w:r.w,h:r.h})}catch(e){bad.push('“'+(f.name||'file')+'” '+e.message+'.')}}
+ afPaint();if(bad.length)afMsg(bad.join(' '))}
+function afUnstage(id){afSnap();const s=AF.staged.find(x=>x.id===id);if(s)try{URL.revokeObjectURL(s.url)}catch(e){}AF.staged=AF.staged.filter(x=>x.id!==id);afPaint()}
+function afDrop(id){afSnap();const p=AF.keep.find(x=>x.id===id);if(!p)return;AF.keep=AF.keep.filter(x=>x.id!==id);AF.drop.push(p);afPaint()}
+function afLb(id){afLbShow(`<img data-vp="${id}" src="${VP_BLANK}" alt="Attached picture">`);vpFill()}
+function afLbU(u){afLbShow(`<img src="${u}" alt="Picture preview">`)}
+function afLbShow(h){const o=$('#lbx');if(o)o.remove();const e=document.createElement('div');e.id='lbx';e.className='lbx';e.innerHTML=h+'<button class="btn" aria-label="Close preview">✕ Close</button>';e.onclick=()=>e.remove();document.body.appendChild(e)}
+function afCancel(){if(AF)AF.staged.forEach(s=>{try{URL.revokeObjectURL(s.url)}catch(e){}});AF=null;closeModal()}
+async function afSave(){afSnap();const F=AF,c=C(),id=F.id,ym=F.ym,d=F.d,btn=$('#afGo');if(btn)btn.disabled=true;
+ const old=anGet(c,ym,id,d),oldV=((c.att[ym]||{})[id]||{})[d]||'',oldSt=anV(c,ym,id,d,oldV),put=[],added=[];
+ for(const s of F.staged){try{await vpPut(s.id,{blob:s.blob,name:s.name,w:s.w,h:s.h,at:anNow(),lid:id,kind:'att'});put.push(s.id);added.push({id:s.id,name:s.name,at:anNow()})}catch(e){put.forEach(x=>vpDelBlob(x));if(btn)btn.disabled=false;return afMsg('“'+s.name+'” could not be stored on this device (no room or storage blocked). Nothing was saved. Remove that picture or free some space, then press Save again.')}}
+ const nc=F.st==='e'?'x':F.st;if(nc!==oldV){const A=(c.att[ym]||={}),a=(A[id]||={});if(nc)a[d]=nc;else delete a[d];if(!Object.keys(a).length)delete A[id]}
+ const note=F.note.trim(),rs=F.reason,rd=F.reason==='Other'?F.rdet.trim():'',sub=F.st==='e'?F.sub:(old&&old.sub||'');
+ const touch=!!old||F.st==='e'||rs||note||sub||F.keep.length||added.length;
+ if(touch){const r=anRec(c,ym,id,d);
+  if(oldSt!==F.st)anLog(r,'Status: '+afLbl(oldSt)+' → '+afLbl(F.st));
+  if((r.reason||'')!==rs||(r.rdet||'')!==rd)anLog(r,'Reason: '+((r.reason||'none')+(r.rdet?' ('+r.rdet+')':''))+' → '+((rs||'none')+(rd?' ('+rd+')':'')));
+  if((r.note||'')!==note)anLog(r,r.note?'Notes edited':'Notes added',r.note);
+  if((r.sub||'')!==sub)anLog(r,'Excuse submission date: '+(r.sub||'none')+' → '+(sub||'none'));
+  F.drop.forEach(p=>anLog(r,'Picture removed: '+p.name));added.forEach(p=>anLog(r,'Picture added: '+p.name));
+  r.ex=F.st==='e';r.reason=rs;r.rdet=rd;r.note=note;r.sub=sub;r.pics=F.keep.concat(added);anPrune(c,ym,id,d)}
+ commit();F.drop.forEach(p=>vpDelBlob(p.id));F.staged.forEach(s=>{try{URL.revokeObjectURL(s.url)}catch(e){}});AF=null;closeModal();toast('Attendance details saved');
+ if(view==='trk')tkPaint();else render()}
+
+/* ---------- Individual / multiple student attendance tracker ---------- */
+var TKS={st:'pick',sel:new Set(),q:'',per:'w2',det:null,cid:null,ym:'',pn:true,pp:false};
+const TK_PER={w1:'This Week (last 7 days)',w2:'Last 2 Weeks (14 days)',w3:'Last 3 Weeks (21 days)',m1:'This Month',mon:'Month / Year'};
+const TK_DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const TK_COL={p:'#2e9e5b',t:'#e0a100',x:'#d64545',e:'#0ea5e9',c:'#e07b24',u:'#b8c2d9',n:'#e4e9f4'};
+const tkIso=t=>new Date(t).toISOString().slice(0,10);
+function tkRange(per){const[y,m,d]=todayISO().split('-').map(Number),end=Date.UTC(y,m-1,d);
+ if(per==='mon'){const[yy,mm]=(TKS.ym||todayISO().slice(0,7)).split('-').map(Number),last=tkIso(Date.UTC(yy,mm,0)),t=todayISO();return[yy+'-'+String(mm).padStart(2,'0')+'-01',last<t?last:t]}
+ const st=per==='m1'?Date.UTC(y,m-1,1):end-({w1:6,w2:13,w3:20}[per])*864e5;return[tkIso(st),tkIso(end)]}
+/* weekdays of the window; only real class days are counted (not weekends, not "No class" days, not official holidays or breaks, not future dates, not months with nothing recorded) */
+function tkDays(c,per){const[a,b]=tkRange(per),rows=[];
+ for(let t=Date.parse(a);t<=Date.parse(b);t+=864e5){const iso=tkIso(t),w=new Date(t).getUTCDay();if(!w||w>5)continue;
+  const ym=iso.slice(0,7),d=+iso.slice(8),A=c.att[ym]||{};let kind='class',why='';
+  if((A._nc||{})[d]){kind='nc';const ci=apCal(iso);why=ci?ci.name:'No class'}
+  else if(!apHasData(A)){kind='nr';why='No attendance recorded for this month'}
+  else if(!apDays(c,ym).includes(d)){kind='nc';const ci=apCal(iso);why=ci?ci.name:'Not a class day'}
+  rows.push({iso,d,ym,w,kind,why})}
+ return{a,b,rows}}
+function tkStat(c,l,T){const days=[];let p=0,x=0,t=0,k=0,u=0,e=0,np=0,nn=0;
+ const rs=a=>a&&a.reason?a.reason+(a.rdet?': '+a.rdet:''):'';
+ T.rows.forEach(r=>{let st='',rm=r.why,cd='n';const an=anGet(c,r.ym,l.id,r.d);
+  if(r.kind==='class'){const v=((c.att[r.ym]||{})[l.id]||{})[r.d];
+   if(v==='x'&&an&&an.ex){e++;st='Excused';cd='e';rm=rs(an)||'Excused absence'}
+   else if(v==='x'){x++;st='Absent';cd='x';rm=rs(an)||'-'}
+   else if(v==='c'){k++;st='Cut classes';cd='c';rm=rs(an)||'Cutting classes (counted as absent)'}
+   else if(v==='t'){p++;t++;st='Late';cd='t';rm='Arrived late (counted present)'}
+   else if(v==='p'){p++;st='Present';cd='p';rm='-'}
+   else{p++;u++;st='Not marked';cd='u';rm='No mark recorded; counted present (SF2 rule)'}}
+  else st=r.kind==='nc'?'No class':'No record';
+  const has=an&&anHas(an),pc=has&&an.pics?an.pics.length:0;if(has){if(an.note||an.reason)nn++;np+=pc}
+  days.push({...r,st,rm,cd,an:has?an:null,pc})});
+ const n=x+p+k+e;return{days,n,p,x,t,k,u,e,np,nn,rate:n?p/n*100:null}}
+const tkFp=v=>v===null?'—':(Math.round(v*10)/10)+'%';
+const tkFa=s=>!!(s.n&&((s.x+s.e+s.k)>=3||(s.x+s.e+s.k)/s.n>=.2));
+function tkLearners(c){const g=sorted(c),all=[...g.M,...g.F];return all}
+function tkSel(c){const set=TKS.sel;return tkLearners(c).filter(l=>set.has(l.id))}
+function tkRing(v){const r=38,C2=2*Math.PI*r,o=v===null?0:C2*Math.max(0,Math.min(100,v))/100;return`<svg width="104" height="104" viewBox="0 0 104 104" role="img" aria-label="Attendance ${v===null?'not available':tkFp(v)}"><circle cx="52" cy="52" r="${r}" fill="none" stroke="#e4e9f4" stroke-width="12"/><circle cx="52" cy="52" r="${r}" fill="none" stroke="#1d2f66" stroke-width="12" stroke-linecap="round" stroke-dasharray="${o} ${C2}" transform="rotate(-90 52 52)"/><text x="52" y="58" text-anchor="middle" font-size="19" font-weight="700" fill="currentColor">${v===null?'—':Math.round(v)+'%'}</text></svg>`}
+function tkStack(s){const n=s.n||1,seg=(v,c,t)=>v?`<i style="display:block;height:100%;width:${v/n*100}%;background:${c}" title="${t}: ${v}"></i>`:'';
+ return`<div style="display:flex;height:16px;border-radius:8px;overflow:hidden;background:#e4e9f4">${seg(s.p-s.t,TK_COL.p,'Present')}${seg(s.t,TK_COL.t,'Late')}${seg(s.x,TK_COL.x,'Absent')}${seg(s.e,TK_COL.e,'Excused')}${seg(s.k,TK_COL.c,'Cut')}</div><div class="sub" style="margin:4px 0 0"><span class="tkd" style="background:${TK_COL.p}"></span>Present ${s.p-s.t} <span class="tkd" style="background:${TK_COL.t}"></span>Late ${s.t} <span class="tkd" style="background:${TK_COL.x}"></span>Absent ${s.x} <span class="tkd" style="background:${TK_COL.e}"></span>Excused ${s.e} <span class="tkd" style="background:${TK_COL.c}"></span>Cut ${s.k}</div>`}
+function tkWeeks(s){const m=new Map();s.days.forEach(r=>{if(r.kind!=='class')return;const mon=tkIso(Date.parse(r.iso)-(r.w-1)*864e5),o=m.get(mon)||{n:0,p:0};o.n++;if(r.cd!=='x'&&r.cd!=='c'&&r.cd!=='e')o.p++;m.set(mon,o)});return[...m.entries()].sort()}
+function tkHead(c,T,title){const cl=tkCls(c,T.a.slice(0,7));return`<div class="tkh"><h3 style="margin:0">${title}</h3><div class="sub" style="margin:2px 0">${esc((S.p&&S.p.school)||'')}${S.p&&S.p.school?' · ':''}Grade level: <b>${esc(cl.grade||'—')}</b> · Section: <b>${esc(cl.sec||'—')}</b> · School year: <b>${cl.sy}</b></div><div class="sub" style="margin:2px 0">Period: <b>${esc(tkPerLabel())}</b> · ${esc(fmtDate(T.a))} to ${esc(fmtDate(T.b))} · Date generated: ${esc(fmtDate(todayISO()))}</div></div>`}
+function tkInd(c,l,T,pr){const s=tkStat(c,l,T),wk=tkWeeks(s),cl=tkCls(c,T.a.slice(0,7)),inc=pr?TKS.pn:true;
+ const k=(v,t)=>`<div><b>${v}</b>${t}</div>`;
+ const strip=s.days.map(r=>`<i style="background:${r.kind==='class'?TK_COL[r.cd]:TK_COL.n}" title="${esc(fmtDate(r.iso)+' · '+r.st)}"></i>`).join('');
+ const rows=s.days.map(r=>{const an=r.an,note=an&&an.note&&inc?`<div class="anq">“${esc(pr||an.note.length<=90?an.note:an.note.slice(0,90)+'…')}”</div>`:'',sub=pr&&inc&&an&&an.sub?`<div class="anq">Excuse submitted: ${esc(fmtDate(an.sub))}</div>`:'',pn=pr&&TKS.pp&&r.pc?` <span class="sub" style="margin:0">(${r.pc} picture${r.pc>1?'s':''} below)</span>`:'';
+  const ic=an?`${an.note||an.reason?'<span title="Has notes" aria-label="Has notes">📝</span> ':''}${r.pc?`<span title="${r.pc} picture${r.pc>1?'s':''}" aria-label="Has pictures">📎${r.pc}</span> `:''}`:'';
+  return`<tr${r.kind!=='class'?' style="opacity:.6"':''}><td>${esc(fmtDate(r.iso))}</td><td>${TK_DOW[r.w]}</td><td><span class="tkd" style="background:${r.kind==='class'?TK_COL[r.cd]:TK_COL.n}"></span>${esc(r.st)}</td><td>${esc(r.rm||'-')}${note}${sub}${pn}</td>${pr?'':`<td class="noprint" style="white-space:nowrap">${ic}${r.kind==='class'?`<button class="btn" onclick="attOpen('${l.id}','${r.ym}',${r.d})">${an?'View details':'Add note'}</button>`:''}</td>`}</tr>`}).join('');
+ const pics=pr&&TKS.pp?s.days.filter(r=>r.an&&r.an.pics&&r.an.pics.length):[];
+ return`<div class="card tkc"><div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><div style="flex:1;min-width:200px"><h3 style="margin:0">${esc(l.last+', '+l.first)}</h3><div class="sub" style="margin:2px 0 0">Student ID (LRN): ${esc(l.lrn||'—')} · Grade level: ${esc(cl.grade||'—')} · Section: ${esc(cl.sec||'—')}</div></div>${tkRing(s.rate)}</div>
+ ${s.n?`<div class="tkk">${k(s.n,'School days')}${k(s.p,'Present')}${k(s.x,'Absent')}${k(s.e,'Excused')}${k(s.t,'Late')}${k(s.k,'Cut')}${s.u?k(s.u,'Not marked'):''}${k(tkFp(s.rate),'Attendance rate')}</div>
+ <h4 style="margin:10px 0 4px">Present vs. absent</h4>${tkStack(s)}
+ <h4 style="margin:12px 0 4px">Daily attendance</h4><div class="tkstrip">${strip}</div><div class="sub" style="margin:4px 0 0">Grey = no class or no record. Hover or tap a square for the date.</div>
+ ${wk.length>=2?`<h4 style="margin:12px 0 4px">Weekly trend</h4><div class="tkwk">${wk.map(([m,o])=>`<div><span>${Math.round(o.p/o.n*100)}%</span><i style="height:${Math.max(3,o.p/o.n*80)}px"></i><span>${esc(fmtDate(m).replace(/,?\s*\d{4}$/,''))}</span></div>`).join('')}</div><div class="sub" style="margin:4px 0 0">Attendance rate per week (week starting Monday).</div>`:''}`
+ :`<div class="smsg warn" style="margin-top:10px">${T.rows.some(r=>r.kind==='nr')?'No attendance record exists for this period.':'No class days with recorded attendance fall in this period yet.'}</div>`}
+ <h4 style="margin:12px 0 4px">Daily attendance history</h4><div style="overflow:auto"><table><tr><th>Date</th><th>Day</th><th>Attendance status</th><th>Remarks</th>${pr?'':'<th class="noprint">Details</th>'}</tr>${rows||'<tr><td colspan="5">No weekdays in this period.</td></tr>'}</table></div>
+ ${pics.length?`<h4 style="margin:12px 0 4px">Supporting pictures</h4>${pics.map(r=>`<div class="atp-d"><b>${esc(fmtDate(r.iso))} · ${esc(r.st)}</b>${r.an.reason?' · '+esc(r.an.reason):''}<div class="atp">${r.an.pics.map(p=>`<img data-vp="${p.id}" src="${VP_BLANK}" alt="Attachment">`).join('')}</div></div>`).join('')}`:''}
+ <div class="sub" style="margin:6px 0 0">Weekends, official holidays, “No class” days and future dates are not counted. “No record” means no attendance was saved for that month. Late counts as present and Cut counts as absent, as in the SF2 grid. Excused absences are absences with a recorded reason; they are reported separately here. A day with no mark is shown as “Not marked”, counted present (SF2 rule), and never as absent.</div></div>`}
+function tkCmp(c,L,T,pr){const S2=L.map(l=>({l,s:tkStat(c,l,T)})),cl=tkCls(c,T.a.slice(0,7)),mon=TKS.per==='mon';
+ const rows=S2.map(({l,s})=>`<tr${tkFa(s)?' class="tkrow-fa"':''}><td class="n">${pr?esc(l.last+', '+l.first):`<a href="#" onclick="tkDet('${l.id}');return false">${esc(l.last+', '+l.first)}</a>`}${s.nn||s.np?` <span title="Has notes or pictures">${s.nn?'📝':''}${s.np?'📎':''}</span>`:''}${tkFa(s)?' <span class="sptag" style="background:#fde1e1;color:#9b1c1c">⚠ Frequent absences</span>':''}</td>${mon?`<td>${esc(cl.grade||'—')} · ${esc(cl.sec||'—')}</td>`:''}<td class="num">${s.p}</td><td class="num">${s.x}</td><td class="num">${s.e}</td><td class="num">${s.t}</td><td class="num">${s.k}</td><td class="num"><b>${tkFp(s.rate)}</b></td></tr>`).join('');
+ const bars=S2.map(({l,s})=>`<div style="display:flex;align-items:center;gap:8px;margin:4px 0"><div style="width:38%;min-width:110px;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(l.last+', '+l.first)}</div><div style="flex:1;height:14px;background:#e4e9f4;border-radius:7px;overflow:hidden"><i style="display:block;height:100%;width:${s.rate===null?0:s.rate}%;background:${tkFa(s)?TK_COL.x:'#1d2f66'}"></i></div><b style="width:52px;text-align:right;font-size:13px">${tkFp(s.rate)}</b></div>`).join('');
+ return`<div class="card tkc"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px"><h3 style="margin:0">Attendance comparison · ${L.length} students</h3><span class="sub" style="margin:0">School days counted: <b>${S2[0]?S2[0].s.n:0}</b></span></div>
+ <div style="overflow:auto"><table style="margin-top:8px"><tr><th class="n">Student name</th>${mon?'<th>Grade · Section</th>':''}<th class="num">Present</th><th class="num">Absent</th><th class="num">Excused</th><th class="num">Late</th><th class="num">Cut</th><th class="num">Attendance rate</th></tr>${rows}</table></div>
+ <h4 style="margin:12px 0 4px">Attendance rate comparison</h4>${bars}
+ <div class="sub" style="margin:6px 0 0">Highlighted: 3 or more absences (excused, unexcused or cutting classes), or absences on 20% or more of the school days. ${pr?'':'Tap a name to see that student’s daily history, notes and pictures. '}Present includes late arrivals (school policy). Weekends, holidays, “No class” days and future dates are not counted; unmarked days are counted present and never as absent.</div></div>`}
+function tkBar(c){const L=tkSel(c),mon=TKS.per==='mon';
+ return`<div class="card noprint" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" onclick="tkBackPick()">← Change students</button>${TKS.det&&L.length>1?'<button class="btn" onclick="tkDet(null)">← Back to comparison</button>':''}<span class="sub" style="margin:0;flex:1">${L.length} student${L.length===1?'':'s'} selected · ${esc(c.name)}</span><button class="btn d" onclick="tkPrint(false)">🖨 Print / Save as PDF</button>${L.length>1&&!TKS.det?`<button class="btn" onclick="tkPrint(true)">🖨 Print each student${mon?'’s monthly history':''}</button>`:''}<button class="btn g" onclick="tkXlsx()">⬇ Excel</button>
+ <div style="flex-basis:100%;display:flex;gap:14px;flex-wrap:wrap"><label class="sub" style="margin:0"><input type="checkbox" ${TKS.pn?'checked':''} onchange="TKS.pn=this.checked"> Include notes &amp; reasons in printed report</label><label class="sub" style="margin:0"><input type="checkbox" ${TKS.pp?'checked':''} onchange="TKS.pp=this.checked"> Include pictures (individual reports)</label></div></div>
+ <div class="tabs noprint" role="tablist" aria-label="Period">${Object.keys(TK_PER).map(k=>`<button type="button" role="tab" aria-selected="${TKS.per===k}" class="tab ${TKS.per===k?'on':''}" onclick="tkPer('${k}')" style="border:0;font:inherit">${{w1:'This Week',w2:'Last 2 Weeks',w3:'Last 3 Weeks',m1:'This Month',mon:'Month / Year'}[k]}</button>`).join('')}</div>${mon?tkMonthCtl(c):''}`}
+function tkReport(c){const L=tkSel(c);if(!L.length){TKS.st='pick';return tkPick(c)}
+ const T=tkDays(c,TKS.per),det=TKS.det&&L.find(l=>l.id===TKS.det),one=det||(L.length===1?L[0]:null);
+ return tkBar(c)+tkHead(c,T,one?'Individual attendance report':'Attendance comparison report')+(one?tkInd(c,one,T):tkCmp(c,L,T))}
+function tkPick(c){return`<div class="card"><h3 style="margin:0 0 4px">Individual Student Attendance Tracker</h3><div class="sub" style="margin:0 0 8px">Pick one student for a detailed report, or two or more to compare. Class: <b>${esc(c.name)}</b></div>
+ <input id="tkq" type="text" autocomplete="off" placeholder="Search by name or LRN" aria-label="Search students" value="${esc(TKS.q)}" oninput="tkQ(this.value)">
+ <div style="display:flex;gap:6px;flex-wrap:wrap;margin:8px 0"><button class="btn" onclick="tkAll()">Select all</button><button class="btn" onclick="tkNone()">Deselect all</button><button id="tkGo" class="btn y" onclick="tkGo()" style="margin-left:auto">View Attendance Records</button></div>
+ <div class="sub" id="tkCnt" style="margin:0 0 6px"></div><div id="tkList" style="overflow:auto">${tkList(c)}</div></div>`}
+function tkFilt(c){const T=spToks(TKS.q);return tkLearners(c).filter(l=>{const h=SPN(l.last+' '+l.first+' '+l.first+' '+l.last+' '+l.lrn);return T.every(t=>h.includes(t))})}
+function tkList(c){const F=tkFilt(c);setTimeout(tkCount,0);return F.length?`<table><tr><th style="width:36px"></th><th>Name</th><th>Student ID (LRN)</th><th>Grade · Section</th></tr>${F.map(l=>`<tr style="cursor:pointer" onclick="tkRow(this)"><td><input type="checkbox" data-id="${l.id}" ${TKS.sel.has(l.id)?'checked':''} onclick="event.stopPropagation()" onchange="tkTog('${l.id}',this.checked)" aria-label="Select ${esc(l.last+', '+l.first)}"></td><td>${esc(l.last+', '+l.first)}</td><td>${esc(l.lrn||'—')}</td><td>${esc(c.grade||'—')} · ${esc(spSec(c))}</td></tr>`).join('')}</table>`:`<div class="sub">No student matches “${esc(TKS.q)}”.</div>`}
+function tkCount(){const e=$('#tkCnt'),b=$('#tkGo');if(e)e.textContent=TKS.sel.size+' selected';if(b)b.disabled=!TKS.sel.size}
+function tkQ(v){TKS.q=v;const e=$('#tkList');if(e)e.innerHTML=tkList(C())}
+function tkRow(tr){const cb=tr.querySelector('input');cb.checked=!cb.checked;tkTog(cb.dataset.id,cb.checked)}
+function tkTog(id,on){on?TKS.sel.add(id):TKS.sel.delete(id);tkCount()}
+function tkAll(){tkFilt(C()).forEach(l=>TKS.sel.add(l.id));const e=$('#tkList');if(e)e.innerHTML=tkList(C())}
+function tkNone(){TKS.sel.clear();const e=$('#tkList');if(e)e.innerHTML=tkList(C())}
+function tkGo(){if(!TKS.sel.size)return toast('Select at least one student');TKS.st='report';TKS.det=null;render()}
+function tkBackPick(){TKS.st='pick';TKS.det=null;render()}
+function tkPer(k){TKS.per=k;tkPaint()}
+function tkDet(id){TKS.det=id;tkPaint()}
+function tkPaint(){const e=$('#tkBox');if(e)e.innerHTML=tkReport(C())}
+function tkView(){const c=C();if(TKS.cid!==c.id)TKS={st:'pick',sel:new Set(),q:'',per:TKS.per||'w2',det:null,cid:c.id,ym:TKS.ym||todayISO().slice(0,7),pn:TKS.pn!==false,pp:!!TKS.pp};tkSnap(c);
+ return TKS.st==='pick'?`<div id="tkBox">${tkPick(c)}</div>`:`<div id="tkBox">${tkReport(c)}</div>`}
+async function tkPrint(each){const c=C(),L=tkSel(c),box=$('#pctPrint');if(!L.length||!box)return;const T=tkDays(c,TKS.per),det=TKS.det&&L.find(l=>l.id===TKS.det),one=det||(L.length===1?L[0]:null);
+ let h=tkHead(c,T,one?'Individual attendance report':'Attendance comparison report');
+ if(one)h+=tkInd(c,one,T,true);else{h+=tkCmp(c,L,T,true);if(each)h+=L.map(l=>`<div class="tkpg">${tkHead(c,T,'Individual attendance report')}${tkInd(c,l,T,true)}</div>`).join('')}
+ box.innerHTML=h;vpFill();if(TKS.pp)await tkImgs(box);document.body.classList.add('pq-pct');setTimeout(()=>window.print(),250)}
+function tkImgs(box){return Promise.all([...box.querySelectorAll('img[data-vp]')].map(im=>new Promise(ok=>{let n=0;const t=setInterval(()=>{if((im.complete&&im.src&&im.src.indexOf('data:')!==0)||++n>40){clearInterval(t);ok()}},100)})))}
+const tkSy=ym=>{const y=+ym.slice(0,4),m=+ym.slice(5,7);return m>=6?y+'–'+(y+1):(y-1)+'–'+y},tkSyKey=ym=>tkSy(ym).replace('–','-');
+const tkMName=(y,m)=>new Date(Date.UTC(y,m-1,1)).toLocaleDateString('en-US',{month:'long',timeZone:'UTC'});
+function tkPerLabel(){if(TKS.per==='mon'){const y=+TKS.ym.slice(0,4),m=+TKS.ym.slice(5,7);return tkMName(y,m)+' '+y}return TK_PER[TKS.per]}
+/* grade level and section as they were in that school year (the current school year always shows the live values) */
+function tkCls(c,ym){ym=ym||todayISO().slice(0,7);const k=tkSyKey(ym),cur=tkSyKey(todayISO().slice(0,7));let g=c.grade,n=c.name;if(k!==cur&&c.sy&&c.sy[k]){g=c.sy[k].grade;n=c.sy[k].name}
+ return{grade:g||'',name:n,sec:g&&String(n).indexOf(g)===0?String(n).slice(g.length).replace(/^\s*[–-]\s*/,''):n,sy:tkSy(ym)}}
+function tkSnap(c){const cur=tkSyKey(todayISO().slice(0,7));let ch=false;Object.keys(c.att).forEach(k=>{if(!/^\d{4}-\d{2}$/.test(k)||!apHasData(c.att[k]))return;const sy=tkSyKey(k);if(sy!==cur&&!(c.sy&&c.sy[sy])){c.sy=c.sy||{};c.sy[sy]={grade:c.grade,name:c.name};ch=true}});if(ch)commit()}
+const tkData=c=>Object.keys(c.att).filter(k=>/^\d{4}-\d{2}$/.test(k)&&apHasData(c.att[k])).sort();
+function tkYears(c){const cy=+todayISO().slice(0,4),ds=tkData(c).map(k=>+k.slice(0,4)),a=Math.min(cy-5,...ds),z=Math.max(cy,...ds),o=[];for(let y=a;y<=z;y++)o.push(y);return o}
+function tkMonthCtl(c){const ym=TKS.ym,y=+ym.slice(0,4),m=+ym.slice(5,7),has=new Set(tkData(c)),ys=tkYears(c),cur=todayISO().slice(0,7),sys=[...new Set([...tkData(c).map(tkSyKey),tkSyKey(cur),tkSyKey(ym)])].sort().reverse();
+ return`<div class="card noprint tkm"><button class="btn" onclick="tkStep(-1)" aria-label="Previous month" ${ym<=ys[0]+'-01'?'disabled':''}>◀</button>
+ <select id="tkMo" onchange="tkSetYm()" aria-label="Month">${[...Array(12)].map((_,i)=>`<option value="${i+1}" ${i+1===m?'selected':''}>${tkMName(2000,i+1)}${has.has(y+'-'+String(i+1).padStart(2,'0'))?' ●':''}</option>`).join('')}</select>
+ <select id="tkYr" onchange="tkSetYm()" aria-label="Year">${ys.map(v=>`<option ${v===y?'selected':''}>${v}</option>`).join('')}</select>
+ <button class="btn" onclick="tkStep(1)" aria-label="Next month" ${ym>=cur?'disabled':''}>▶</button><button class="btn" onclick="tkNow()">Current month</button>
+ <label class="sub" style="margin:0 0 0 auto">School year <select id="tkSy" onchange="tkSyJump(this.value)" style="margin-left:4px">${sys.map(k=>`<option value="${k}" ${k===tkSyKey(ym)?'selected':''}>${k.replace('-','–')}</option>`).join('')}</select></label>
+ <span class="sub" style="margin:0;flex-basis:100%">● = months with saved attendance. Each report shows one month of one school year, so school years are never mixed.</span></div>`}
+function tkStep(n){const y=+TKS.ym.slice(0,4),m=+TKS.ym.slice(5,7)-1+n,d=new Date(Date.UTC(y,m,1));TKS.ym=d.getUTCFullYear()+'-'+String(d.getUTCMonth()+1).padStart(2,'0');tkPaint()}
+function tkSetYm(){TKS.ym=$('#tkYr').value+'-'+String($('#tkMo').value).padStart(2,'0');tkPaint()}
+function tkNow(){TKS.ym=todayISO().slice(0,7);tkPaint()}
+function tkSyJump(k){const c=C(),cur=todayISO().slice(0,7),a=tkData(c).filter(x=>tkSyKey(x)===k);let ym=a.length?a[a.length-1]:k.slice(0,4)+'-06';if(ym>cur)ym=cur;TKS.ym=ym;tkPaint()}
+/* --- Excel (.xlsx) export: a small writer, no library needed --- */
+function tkCrc(b){let t=tkCrc.t;if(!t){t=tkCrc.t=[];for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}}let r=-1;for(let i=0;i<b.length;i++)r=t[(r^b[i])&255]^(r>>>8);return(r^-1)>>>0}
+function tkZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+ files.forEach(([name,str])=>{const nb=enc.encode(name),d=enc.encode(str),crc=tkCrc(d);
+  const lh=new DataView(new ArrayBuffer(30));lh.setUint32(0,0x04034b50,true);lh.setUint16(4,20,true);lh.setUint16(6,0x0800,true);lh.setUint16(12,0x21,true);lh.setUint32(14,crc,true);lh.setUint32(18,d.length,true);lh.setUint32(22,d.length,true);lh.setUint16(26,nb.length,true);
+  parts.push(new Uint8Array(lh.buffer),nb,d);
+  const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0x02014b50,true);ch.setUint16(4,20,true);ch.setUint16(6,20,true);ch.setUint16(8,0x0800,true);ch.setUint16(14,0x21,true);ch.setUint32(16,crc,true);ch.setUint32(20,d.length,true);ch.setUint32(24,d.length,true);ch.setUint16(28,nb.length,true);ch.setUint32(42,off,true);
+  cen.push(new Uint8Array(ch.buffer),nb);off+=30+nb.length+d.length});
+ const cl=cen.reduce((a,b)=>a+b.length,0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+ return new Blob([...parts,...cen,new Uint8Array(e.buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+function tkCol(i){let s='';i++;while(i>0){const m=(i-1)%26;s=String.fromCharCode(65+m)+s;i=Math.floor((i-1)/26)}return s}
+const tkX=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
+function tkSheet(rows,bold){return'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><cols><col min="1" max="1" width="30" customWidth="1"/><col min="2" max="14" width="16" customWidth="1"/></cols><sheetData>'+rows.map((r,i)=>`<row r="${i+1}">`+r.map((v,j)=>{if(v===null||v===undefined||v==='')return'';const ref=tkCol(j)+(i+1),s=bold.includes(i)?' s="1"':'';return typeof v==='number'?`<c r="${ref}"${s}><v>${v}</v></c>`:`<c r="${ref}" t="inlineStr"${s}><is><t xml:space="preserve">${tkX(v)}</t></is></c>`}).join('')+'</row>').join('')+'</sheetData></worksheet>'}
+function tkBook(sheets){const nm=sheets.map(s=>s[0]);return tkZip([['[Content_Types].xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>'+sheets.map((s,i)=>`<Override PartName="/xl/worksheets/sheet${i+1}.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>`).join('')+'</Types>'],
+ ['_rels/.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>'],
+ ['xl/workbook.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets>'+nm.map((n,i)=>`<sheet name="${tkX(n)}" sheetId="${i+1}" r:id="rId${i+1}"/>`).join('')+'</sheets></workbook>'],
+ ['xl/_rels/workbook.xml.rels','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+sheets.map((s,i)=>`<Relationship Id="rId${i+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet${i+1}.xml"/>`).join('')+`<Relationship Id="rId${sheets.length+1}" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml','<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><fonts count="2"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font></fonts><fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="2"><xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0" xfId="0" applyFont="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>'],
+ ...sheets.map((s,i)=>[`xl/worksheets/sheet${i+1}.xml`,tkSheet(s[1],s[2]||[])])])}
+function tkXlsx(){const c=C(),L=tkSel(c);if(!L.length)return;const T=tkDays(c,TKS.per),det=TKS.det&&L.find(l=>l.id===TKS.det),use=det?[det]:L,one=use.length===1,cl=tkCls(c,T.a.slice(0,7));
+ const meta=[['Attendance report'],[(S.p&&S.p.school)||''],['Class',cl.name],['Grade level',cl.grade||''],['Section',cl.sec||''],['School year',cl.sy],['Period',tkPerLabel()],['From',fmtDate(T.a)],['To',fmtDate(T.b)],['Date generated',fmtDate(todayISO())],[]];
+ const sum=[['Student','Student ID (LRN)','Grade level','Section','School days','Present','Late','Absent','Excused','Cut','Not marked','Attendance %']],daily=[['Student','Student ID (LRN)','Date','Day','Status','Reason for absence','Teacher’s notes','Excuse submitted','Pictures attached','Recorded by','Last updated']];
+ use.forEach(l=>{const s=tkStat(c,l,T);sum.push([l.last+', '+l.first,l.lrn||'',cl.grade||'',cl.sec||'',s.n,s.p,s.t,s.x,s.e,s.k,s.u,s.rate===null?'':Math.round(s.rate*10)/10]);
+  s.days.forEach(r=>{const a=r.an||{};daily.push([l.last+', '+l.first,l.lrn||'',fmtDate(r.iso),TK_DOW[r.w],r.st,a.reason?a.reason+(a.rdet?': '+a.rdet:''):'',a.note||'',a.sub?fmtDate(a.sub):'',r.pc||0,a.by||'',a.upd?anFmt(a.upd):''])})});
+ const blob=tkBook([[one?'Attendance summary':'Comparison',[...meta,...sum],[0,meta.length]],['Daily records',daily,[0]]]),a=document.createElement('a'),nm='Attendance_'+String(cl.name).replace(/[^A-Za-z0-9]+/g,'_')+'_'+(TKS.per==='mon'?TKS.ym:TKS.per)+'_'+todayISO()+'.xlsx';
+ a.href=URL.createObjectURL(blob);a.download=nm;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000);toast('Excel file downloaded')}
 /* class record */
 function recordBase(){return C().mode==='num'?numRec():descRec()}
 function descRec(){const c=C(),g=sorted(c),s=c.subj[tab]||c.subj[0],k=x=>`${s}|${term}|${x}`;
@@ -467,7 +845,7 @@ function restore(f){if(!f)return;const r=new FileReader();r.onload=()=>{let o=nu
  if(!o.classes.some(c=>c.id===o.cur))o.cur=o.classes[0].id;S=o;save();render();toast('Backup restored ✓')};r.readAsText(f)}
 /* ===== Added upgrade: learner photos, QR codes, photo attendance, camera scanning ===== */
 const ST={p:['✓','Present'],x:['X','Absent'],t:['L','Late'],c:['C','Cutting classes']};
-const CCLS={x:'x',t:'t',c:'cc',p:'pm'},CCH={x:'✕',t:'T',c:'C',p:'✓'};
+const CCLS={x:'x',t:'t',c:'cc',p:'pm',e:'x ee'},CCH={x:'✕',t:'T',c:'C',p:'✓',e:'✕'};
 function todayISO(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 let attMode='grid',attDate=todayISO(),pend=null,profId=null;
 const scan={on:false,starting:false,cancel:false,inst:null,stream:null,timer:null,engine:'',last:'',lastT:0,busy:false,pending:null};
@@ -578,7 +956,7 @@ function scanPanel(){return `<div class="card noprint"><div style="display:flex;
  <div id="reader" aria-label="Camera preview"></div><div id="scanMsg" class="smsg" role="status" aria-live="polite">Press Start scanner. Your browser will ask for camera access.</div>
  <p class="sub" style="margin:8px 0 0">A valid scan marks that student Present for the date below. Hold the code steady inside the frame, about 15–25 cm away, in good light.</p></div>`}
 function att(){const c=C();if(attMode!=='grid')month=attDate.slice(0,7);
- const sw=`<div class="tabs noprint" role="tablist" aria-label="Attendance mode">${[['grid','SF2 grid'],['photo','Photo cards'],['scan','Scan QR']].map(t=>`<button role="tab" aria-selected="${attMode===t[0]}" class="tab ${attMode===t[0]?'on':''}" onclick="setAttMode('${t[0]}')">${t[1]}</button>`).join('')}<button class="btn y" style="margin-left:auto" onclick="openShare()">🔗 Share link</button></div>`;
+ const sw=`<div class="tabs noprint" role="tablist" aria-label="Attendance mode">${[['grid','SF2 grid'],['photo','Photo cards'],['scan','Scan QR']].map(t=>`<button role="tab" aria-selected="${attMode===t[0]}" class="tab ${attMode===t[0]?'on':''}" onclick="setAttMode('${t[0]}')">${t[1]}</button>`).join('')}<button class="btn" style="margin-left:auto" onclick="go('trk')">Individual Student Attendance Tracker</button><button class="btn y" onclick="openShare()">🔗 Share link</button></div>`;
  if(attMode==='grid')return sw+calPanel()+attGrid();
  return sw+`<div class="card noprint" style="display:flex;gap:10px;align-items:end;flex-wrap:wrap"><label style="width:190px">Attendance date<input type="date" id="attDate" value="${attDate}" onchange="setAttDate(this.value)"></label><button class="btn" onclick="setAttDate(todayISO())">Today</button><div class="sub" style="margin:0;flex:1;min-width:200px">Saved in the same SF2 record as the grid, for the class chosen at the top.</div></div>`+(attMode==='scan'?scanPanel():'')+`<div class="card"><div id="attSum">${sumHTML()}</div><div id="attCards" class="pgrid" style="margin-top:12px">${cardsHTML()}</div></div>`}
 
@@ -1103,7 +1481,7 @@ function hbView(){const h=S.hb,vs=allVios(),cnt={matched:0,possible:0,none:0,err
  <div class="card"><h4 style="margin:0 0 6px">How handbook references work</h4><div class="sub" style="margin:0">Each violation is compared with the text of your handbook on this device, using the violation type, the description and the handbook’s own headings. This is a word-and-context check, not an AI judgement and not a legal finding. A link is only supporting documentation; <b>please verify each reference</b> before relying on it. Only text that exists in the uploaded PDF is quoted. Scanned PDFs without selectable text cannot be searched. The handbook file stays on this device and is not part of cloud sync.</div></div>
  ${(S.hbHist||[]).length?`<div class="card"><h4 style="margin:0 0 6px">Handbook versions</h4>${S.hbHist.slice().reverse().map(x=>`<div class="sub" style="margin:2px 0">Version ${x.ver} · ${esc(x.name)} · ${x.pages} pages · ${new Date(x.uploaded).toLocaleDateString()}${S.hb&&x.ver===S.hb.ver?' · <b>current</b>':''}</div>`).join('')}</div>`:''}`}
 async function hbRetryAll(){const f=allVios().filter(x=>x.v.ref&&x.v.ref.status==='error');if(!hbLocal())return toast('The handbook is not loaded on this device');f.forEach(x=>{try{hbApply(x.v)}catch(e){x.v.ref={status:'error',msg:String(e&&e.message||e),hb:x.v.ref.hb,ts:new Date().toISOString(),verified:false}}});commit();render();toast('Retried '+f.length+' record'+(f.length===1?'':'s'))}
-function hbDashCard(){const h=S.hb;return `<div class="card"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0">📖 School Handbook</h3><div class="sub" style="margin:4px 0 0">${h?esc(h.name)+' · version '+h.ver+' · '+h.pages+' pages':'Upload the school handbook to link each violation to its provision.'}</div></div><button class="btn y" onclick="go('hb')">${h?'Open library':'Upload handbook'}</button></div></div>`}
+function hbDashCard(){const h=S.hb;return `<div class="card dsec" data-sec="hb"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:220px"><h3 style="margin:0">📖 School Handbook</h3><div class="sub" style="margin:4px 0 0">${h?esc(h.name)+' · version '+h.ver+' · '+h.pages+' pages':'Upload the school handbook to link each violation to its provision.'}</div></div><button class="btn y" onclick="go('hb')">${h?'Open library':'Upload handbook'}</button></div></div>`}
 
 /* --- viewer: opens the real PDF page, highlights the passage and shows the reference details --- */
 function hbCloseViewer(){if(hbV){try{if(hbV.task)hbV.task.cancel()}catch(e){}try{hbV.doc.destroy()}catch(e){}hbV=null}const b=$('#mbox');if(b)b.style.width=''}
@@ -1177,7 +1555,62 @@ function vioRetry(lid,id){const f=findAny(lid),v=f&&(f.l.vio||[]).find(x=>x.id==
  try{hbApply(v)}catch(e){v.ref={status:'error',msg:String(e&&e.message||e),hb:v.ref&&v.ref.hb,ts:new Date().toISOString(),verified:false}}commit();if(view==='hb')render();if($('#prof')&&findL(profId))paintProf(findL(profId))}
 if(!SHARE)setTimeout(hbBoot,0);
 
-function dash(){return dashBase()+rankCard()+hbDashCard()}
+/* ===== Added: customizable dashboard (long-press or drag a tile to rearrange; layout saved with the account's data) ===== */
+var DD={edit:false,work:null,hold:0,drag:null,down:false,touch:false,tgt:null,sx:0,sy:0,lx:0,ly:0,block:0,raf:0},dashBound=false;
+function dashSaved(){const L=S.dashLayout;return L&&typeof L==='object'&&Array.isArray(L.sec)?L:null}
+function dashTools(){return`<div id="dashBar" class="dbar noprint" hidden role="region" aria-label="Dashboard layout"><b>Editing dashboard</b><span class="sub" style="margin:0;flex:1;min-width:150px">Drag a tile to move it. The other tiles make room.</span><button class="btn" onclick="dashReset()">Reset layout</button><button class="btn" onclick="dashCancel()">Cancel</button><button class="btn y" onclick="dashSave()">Save layout</button></div><div id="dashHint" class="sub noprint" style="margin:0 0 10px">Tip: press and hold any tile to rearrange your dashboard. <button class="btn" onclick="dashEdit()">✎ Customize</button> <button class="btn" onclick="dashReset()">Reset layout</button></div>`}
+const dashKids=(box,sel)=>box?[...box.children].filter(e=>e.matches(sel)):[];
+function dashCur(){const g=$('#dashGrid'),f=g&&g.querySelector('.forms');return{sec:dashKids(g,'.dsec').map(e=>e.dataset.sec),forms:dashKids(f,'.form').map(e=>e.dataset.fid)}}
+function dashOrder(box,sel,key,order){if(!box||!Array.isArray(order))return;const rank=id=>{const i=order.indexOf(id);return i<0?1e6:i};
+ dashKids(box,sel).map((e,i)=>[e,i]).sort((a,b)=>rank(a[0].dataset[key])-rank(b[0].dataset[key])||a[1]-b[1]).forEach(([e])=>box.appendChild(e))}
+function dashApply(){const L=DD.edit&&DD.work?DD.work:dashSaved();if(!L)return;const g=$('#dashGrid');dashOrder(g,'.dsec','sec',L.sec);dashOrder(g&&g.querySelector('.forms'),'.form','fid',L.forms)}
+function dashMode(on){DD.edit=on;const g=$('#dashGrid'),b=$('#dashBar'),h=$('#dashHint');if(g)g.classList.toggle('dedit',on);if(b)b.hidden=!on;if(h)h.hidden=on}
+function dashEdit(){if(DD.edit)return;DD.work=dashCur();dashMode(true)}
+function dashInit(){if(SHARE)return;dashBind();if(view!=='dash'){DD.edit=false;DD.work=null;DD.drag=null;return}dashApply();dashMode(DD.edit)}
+function dashSave(){const cur=dashCur(),old=dashSaved()||{},keep=(a,b)=>a.concat((b||[]).filter(x=>!a.includes(x))),prev=S.dashLayout;
+ S.dashLayout={v:1,sec:keep(cur.sec,old.sec),forms:keep(cur.forms,old.forms),at:new Date().toISOString()};
+ save();
+ if(saveFail){S.dashLayout=prev;DD.work=cur;toast('Layout NOT saved. Your new arrangement is still on screen. Free some space or download a backup, then press Save layout again.',7000);return}
+ DD.work=null;dashMode(false);toast('Dashboard layout saved')}
+function dashCancel(){DD.edit=false;DD.work=null;render()}
+function dashReset(){if(!confirm('Reset the dashboard to its original layout?\n\nYour students, attendance and grades are not changed.'))return;delete S.dashLayout;DD.edit=false;DD.work=null;save();render();toast('Dashboard layout reset')}
+function dashTarget(t){const f=t.closest('#dashGrid .form');if(f)return{el:f,box:f.parentElement,sel:'.form',key:'fid'};const s=t.closest('#dashGrid .dsec');return s?{el:s,box:$('#dashGrid'),sel:'.dsec',key:'sec'}:null}
+function dashDown(x,y,t,touch){if(DD.drag||SHARE||view!=='dash'||!t||!t.closest||!t.closest('#dashGrid')||t.closest('input,select,textarea,[contenteditable="true"]'))return;
+ const T=dashTarget(t);if(!T)return;DD.tgt=T;DD.sx=DD.lx=x;DD.sy=DD.ly=y;DD.touch=touch;DD.down=true;clearTimeout(DD.hold);
+ DD.hold=setTimeout(()=>{DD.hold=0;if(!DD.down)return;dashEdit();dashPick()},DD.edit&&touch?180:500)}
+function dashMove(x,y,ev){DD.lx=x;DD.ly=y;if(DD.drag){if(ev&&ev.cancelable)ev.preventDefault();dashDragTo(x,y);return}
+ if(!DD.down)return;const d=Math.hypot(x-DD.sx,y-DD.sy);
+ if(DD.touch){if(d>10){clearTimeout(DD.hold);DD.hold=0;DD.down=false}}
+ else if(d>(DD.edit?4:7)){clearTimeout(DD.hold);DD.hold=0;dashEdit();dashPick()}}
+function dashUp(){DD.down=false;clearTimeout(DD.hold);DD.hold=0;if(DD.drag)dashDrop()}
+function dashPick(){const T=DD.tgt;if(!T||DD.drag||!T.el.isConnected)return;const el=T.el,r=el.getBoundingClientRect(),ph=document.createElement('div');
+ ph.className='dph';ph.style.height=r.height+'px';if(el.classList.contains('wide'))ph.style.gridColumn='1/-1';el.parentNode.insertBefore(ph,el);
+ DD.drag={el,ph,box:T.box,sel:T.sel,ox:DD.lx-r.left,oy:DD.ly-r.top};
+ el.style.width=r.width+'px';el.style.height=r.height+'px';el.style.left=r.left+'px';el.style.top=r.top+'px';el.classList.add('ddrag');
+ if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}
+ DD.block=Date.now();cancelAnimationFrame(DD.raf);DD.raf=requestAnimationFrame(dashLoop)}
+function dashFlip(D,mut){const k=dashKids(D.box,D.sel).filter(e=>e!==D.el),a=new Map(k.map(e=>[e,e.getBoundingClientRect()]));mut();
+ k.forEach(e=>{const b=e.getBoundingClientRect(),o=a.get(e),dx=o.left-b.left,dy=o.top-b.top;if(dx||dy){e.style.transition='none';e.style.transform=`translate(${dx}px,${dy}px)`;void e.offsetWidth;e.style.transition='transform .18s ease';e.style.transform=''}})}
+function dashDragTo(x,y){const D=DD.drag;if(!D)return;D.el.style.left=(x-D.ox)+'px';D.el.style.top=(y-D.oy)+'px';
+ let best=null,bd=1e9;dashKids(D.box,D.sel).forEach(e=>{if(e===D.el)return;const r=e.getBoundingClientRect(),inside=x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom,d=inside?-1:Math.hypot(x-(r.left+r.width/2),y-(r.top+r.height/2));if(d<bd){bd=d;best=e}});
+ if(!best)return;const r=best.getBoundingClientRect(),cb=D.box.getBoundingClientRect(),wide=r.width>cb.width*.7,before=wide?y<r.top+r.height/2:x<r.left+r.width/2;
+ if(before?best.previousElementSibling===D.ph:best.nextElementSibling===D.ph)return;
+ dashFlip(D,()=>{before?best.before(D.ph):best.after(D.ph)})}
+function dashLoop(){const D=DD.drag;if(!D)return;const h=innerHeight;let v=0;if(DD.ly<80)v=-Math.ceil((80-DD.ly)/6);else if(DD.ly>h-80)v=Math.ceil((DD.ly-(h-80))/6);if(v){scrollBy(0,v);dashDragTo(DD.lx,DD.ly)}DD.raf=requestAnimationFrame(dashLoop)}
+function dashDrop(){const D=DD.drag;if(!D)return;cancelAnimationFrame(DD.raf);D.box.insertBefore(D.el,D.ph);D.ph.remove();D.el.classList.remove('ddrag');['width','height','left','top'].forEach(p=>D.el.style[p]='');
+ dashKids(D.box,D.sel).forEach(e=>{e.style.transition='';e.style.transform=''});D.el.classList.add('dsel');setTimeout(()=>D.el.classList.remove('dsel'),700);
+ DD.drag=null;DD.block=Date.now();DD.work=dashCur()}
+function dashBind(){if(dashBound)return;dashBound=true;const d=document;
+ d.addEventListener('mousedown',e=>{if(e.button===0)dashDown(e.clientX,e.clientY,e.target,false)});
+ d.addEventListener('mousemove',e=>dashMove(e.clientX,e.clientY,e));
+ d.addEventListener('mouseup',dashUp);
+ d.addEventListener('touchstart',e=>{if(e.touches.length===1){const t=e.touches[0];dashDown(t.clientX,t.clientY,e.target,true)}else dashUp()},{passive:true});
+ d.addEventListener('touchmove',e=>{const t=e.touches[0];if(t)dashMove(t.clientX,t.clientY,e)},{passive:false});
+ d.addEventListener('touchend',dashUp);d.addEventListener('touchcancel',dashUp);
+ d.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('#dashGrid')&&(DD.edit||DD.down))e.preventDefault()});
+ d.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#dashGrid')&&(DD.edit||Date.now()-DD.block<450)){e.preventDefault();e.stopPropagation()}},true);
+ d.addEventListener('keydown',e=>{if(e.key==='Escape'&&DD.edit&&view==='dash'&&!$('#modal.on'))dashCancel()})}
+function dash(){return dashTools()+'<div id="dashGrid">'+dashBase()+rankCard()+hbDashCard()+'</div>'}
 
 /* ===== Class Grades Record (DepEd ECR workbook) =====
    The uploaded workbook is embedded as the template. This section shows it in the app, recalculates it with the same
@@ -1571,7 +2004,7 @@ function rkCompute(c,si,b){
  none.sort((a,b2)=>(key(a.l)<key(b2.l)?-1:1));return{rows,none,qs}}
 function rkAuto(c,si){for(let q=4;q>=1;q--){if(c.learners.some(l=>gradeFor(c,l,si,q).state==='ok'))return q}return 1}
 function rankCard(){const c=C();if(!c)return'';
- const head=`<div class="card" id="rankCard"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between"><h3 style="margin:0">🏅 Class ranking by subject</h3><span class="sub" style="margin:0">${esc(c.name)}${S.p&&S.p.year?' · '+esc(S.p.year):''}</span></div>`;
+ const head=`<div class="card dsec" data-sec="rank" id="rankCard"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:space-between"><h3 style="margin:0">🏅 Class ranking by subject</h3><span class="sub" style="margin:0">${esc(c.name)}${S.p&&S.p.year?' · '+esc(S.p.year):''}</span></div>`;
  if(c.mode!=='num')return head+'<div class="sub" style="margin:8px 0 0">Ranking needs numerical grades. This class uses descriptive grading.</div></div>';
  if(!c.ns||!c.ns.length)return head+'<div class="sub" style="margin:8px 0 0">Add a subject in the Class Record to see the ranking.</div></div>';
  if(!c.learners.length)return head+'<div class="sub" style="margin:8px 0 0">Add learners to see the ranking.</div></div>';
@@ -1886,7 +2319,7 @@ function topView(){tcFonts();tcMigrate();if(!tc.cid||!S.classes.some(c=>c.id===t
 /* ===== Version and update check =====
    When a newer index.html is uploaded to the website, devices that still hold the old copy are told to reload. Saved records
    live in the browser for the site address and are not touched by an update. */
-const APP_VERSION='2026.11.28-4';
+const APP_VERSION='2026.12.16-1';
 async function updFetchVersion(){try{const url=location.href.split('#')[0].split('?')[0],r=await fetch(url,{cache:'no-store',headers:{Range:'bytes=0-3999'}});if(!r.ok)return null;
  let txt='';if(r.body&&r.body.getReader){const rd=r.body.getReader(),x=await rd.read();txt=new TextDecoder().decode(x.value||new Uint8Array());try{rd.cancel()}catch(e){}}else txt=(await r.text()).slice(0,4000);
  const m=/<meta name="app-version" content="([^"]+)"/.exec(txt);return m?m[1]:null}catch(e){return null}}
