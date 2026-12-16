@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="2026.11.29-1"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="en"><head><meta charset="utf-8"><meta name="app-version" content="2026.11.28-4"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Auto E-Class Record 2026</title>
 <style>
 :root{--navy:#0f1f3d;--yel:#f6c23e;--grn:#1fa971;--red:#d6394a;--bg:#f4f6fb;--line:#e3e7f0;--mut:#6b7590}
@@ -149,24 +149,9 @@ table.tcr td .lnk{background:none;border:0;padding:0;font:inherit;font-weight:70
 .pw-eye{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:38px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:none;color:#5b6784;cursor:pointer;border-radius:8px;padding:0}
 .pw-eye:hover{background:#eef2ff;color:#0f1f3d}.pw-eye[aria-pressed=true]{color:#0f1f3d}
 #modal .box.wide{width:min(1000px,96vw)}
-/* --- added: individual attendance % for one or more months (Monthly summary) --- */
-.ap{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
-.ap h4{margin:0 0 2px;font-size:15px}
-.apm{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 6px}
-.apm .tab{display:flex;flex-direction:column;align-items:center;line-height:1.25;padding:5px 11px;border:0;font:inherit;font-weight:600;color:inherit}
-.apm .tab.on{color:#fff}
-.apm .tab small{font-weight:500;font-size:10px;opacity:.75}
-.apm .tab.nd{opacity:.6}.apm .tab.on.nd{opacity:.9}
-.apt{margin-top:10px}.apt td.num,.apt th.num{text-align:right}.apt td.n{min-width:150px}
-.apt tr.apg th{text-align:left;background:#f1f4fb;color:var(--navy)}
-.apt tr.apf td{font-weight:700;background:#f7f9fd}
-.apbar{display:inline-block;vertical-align:middle;width:60px;height:7px;border-radius:4px;background:#e4e9f4;margin-left:8px;overflow:hidden}
-.apbar i{display:block;height:100%;background:var(--navy)}
-#pctPrint{display:none}
-@media print{body.pq-pct{display:block;background:#fff;margin:0}body.pq-pct aside,body.pq-pct main,body.pq-pct #modal,body.pq-pct #toast,body.pq-pct #printArea,body.pq-pct #ecrPrint,body.pq-pct #tcPrint,body.pq-pct #updBar{display:none!important}body.pq-pct #pctPrint{display:block;padding:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 </style></head><body>
 <aside id="side"></aside><main id="main"></main>
-<div id="modal"><div class="box" id="mbox"></div></div><div id="toast"></div><div id="printArea"></div><div id="ecrPrint"></div><div id="tcPrint"></div><div id="pctPrint"></div>
+<div id="modal"><div class="box" id="mbox"></div></div><div id="toast"></div><div id="printArea"></div><div id="ecrPrint"></div><div id="tcPrint"></div>
 <script type="text/plain" id="pdfjs-lib">/**
  * @licstart The following is the entire license notice for the
  * JavaScript code in this page
@@ -293,7 +278,7 @@ function attGrid(){const c=C(),g=sorted(c),ALL=days(),A=(c.att[month]||={}),NC=A
  const sm=[['Enrolment as of first Friday',nm,nf,n],['Registered learners, end of month',nm,nf,n],['Average daily attendance',avgOf(g.M).toFixed(2),avgOf(g.F).toFixed(2),avg.toFixed(2)],['% of attendance for the month',nm?(avgOf(g.M)/nm*100).toFixed(1):'0.0',nf?(avgOf(g.F)/nf*100).toFixed(1):'0.0',pct.toFixed(1)]];
  return `<div class="card"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><div><span class="tag">SF2</span><h2 style="margin:2px 0">Daily Attendance</h2><div class="sub" style="margin:0">In the <b>Class?</b> row, tap a date to mark it ✓ (has class) or ✕ (no class). For learners, choose a mark below (Late, Cutting classes, Absent, Present), then tap the boxes. Tap a marked box again to clear it. With “Quick tap” a box cycles ✕ Absent → T Late → clear. The Photo cards and Scan QR tabs record the same marks.</div></div><span class="right noprint"><input type="month" value="${month}" onchange="month=this.value;render()"><button class="btn" onclick="clearMonth()">Clear month</button><button class="btn d" onclick="window.print()">Print / Export SF2</button></span></div>
  ${brushBar()}<table class="att" style="margin-top:12px"><tr><th class="n">Learner (${D.length} school days)</th>${ALL.map(d=>`<th>${d[0]}<br>${d[1]}</th>`).join('')}<th>Absent</th><th>Tardy</th><th>Cut</th></tr><tr class="cls"><td class="n"><b>Class?</b></td>${ALL.map(([d])=>`<td><span class="cell ${NC[d]?'x':'ok'}" title="${NC[d]?'No class'+calNote(d):'Has class'}" onclick="togDay(${d})">${NC[d]?'✕':'✓'}</span></td>`).join('')}<td colspan="3"></td></tr><tr><th colspan="${ALL.length+4}" style="text-align:left">Male</th></tr>${g.M.map(row).join('')}<tr><th colspan="${ALL.length+4}" style="text-align:left">Female</th></tr>${g.F.map((l,i)=>row(l,i)).join('')}<tr><td class="n"><b>Present per day</b></td>${prAll(all).map(v=>`<td><b>${v}</b></td>`).join('')}<td colspan="3"></td></tr></table></div>
- <div class="card" style="max-width:780px"><h3 style="margin-top:0">Monthly summary</h3><div style="max-width:460px"><table><tr><th>Item</th><th>M</th><th>F</th><th>Total</th></tr>${sm.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div><div id="apBox">${apHTML()}</div></div>`}
+ <div class="card" style="max-width:460px"><h3 style="margin-top:0">Monthly summary</h3><table><tr><th>Item</th><th>M</th><th>F</th><th>Total</th></tr>${sm.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td></tr>`).join('')}</table></div>`}
 var attBrush='cycle';
 function setBrush(v){attBrush=v;render()}
 function tog(id,d){const A=(C().att[month]||={}),a=(A[id]||={}),cur=a[d]||'';let nv;
@@ -303,58 +288,6 @@ function brushBar(){const B=[['cycle','Quick tap','✕ → T → clear'],['x','�
  return `<div class="noprint brush" role="group" aria-label="Mark to put in the boxes"><b>Mark:</b>${B.map(b=>`<button class="bb ${b[0]==='clear'||b[0]==='cycle'?'':'cell '+(CCLS[b[0]]||'')} ${attBrush===b[0]?'on':''}" aria-pressed="${attBrush===b[0]}" onclick="setBrush('${b[0]}')">${b[1]?`<span class="bs">${b[1]}</span> `:''}${b[2]}</button>`).join('')}</div>`}
 function togDay(d){const A=(C().att[month]||={}),nc=(A._nc||={});if(nc[d])delete nc[d];else nc[d]=1;commit();render()}
 function clearMonth(){if(confirm('Clear all attendance for this month?')){const nc=(C().att[month]||{})._nc;C().att[month]=nc?{_nc:nc}:{};commit();render()}}
-/* ===== Added: individual attendance % for one or more selected months (inside the Monthly summary) =====
-   Read-only. It uses the same records as the SF2 grid, c.att[YYYY-MM][learnerId][day], and the same "Class?" (_nc) days.
-   Nothing new is stored in the class data; only the chosen months are remembered in this browser. */
-var apSel=(function(){try{const a=JSON.parse(localStorage.getItem('ecr-ap-months')||'null');return Array.isArray(a)?a.filter(x=>/^\d{4}-\d{2}$/.test(x)):null}catch(e){return null}})();
-function apLabel(ym){return new Date(+ym.slice(0,4),+ym.slice(5,7)-1,1).toLocaleDateString(undefined,{month:'short',year:'numeric'})}
-function apMonths(c){const s=new Set(),o=PHCAL.open,z=PHCAL.close,ey=+z.slice(0,4),em=+z.slice(5,7);let y=+o.slice(0,4),m=+o.slice(5,7);
- while(y<ey||(y===ey&&m<=em)){s.add(y+'-'+String(m).padStart(2,'0'));if(++m>12){m=1;y++}}
- Object.keys(c.att||{}).forEach(k=>{if(/^\d{4}-\d{2}$/.test(k))s.add(k)});s.add(month);return[...s].sort()}
-function apEff(c){const all=apMonths(c);return apSel===null?[month]:[...new Set(apSel.filter(x=>all.includes(x)))].sort()}
-function apHasData(A){return Object.keys(A).some(k=>k==='_nc'?Object.keys(A._nc||{}).length>0:Object.keys(A[k]||{}).length>0)}
-function apMarked(A,d){return Object.keys(A).some(k=>k!=='_nc'&&A[k]&&A[k][d])}
-/* class days of one month: weekdays only, not marked "No class", not after today, not outside the school year (unless attendance was recorded that day) */
-function apDays(c,ym){const A=c.att[ym]||{},NC=A._nc||{},today=todayISO(),y=+ym.slice(0,4),m=+ym.slice(5,7),out=[];
- for(let d=1,n=new Date(y,m,0).getDate();d<=n;d++){const w=new Date(y,m-1,d).getDay();if(!w||w>5||NC[d])continue;
-  const iso=ym+'-'+String(d).padStart(2,'0');if(iso>today)continue;
-  const ci=calInfo(iso);if(ci&&(ci.why==='before'||ci.why==='after')&&!apMarked(A,d))continue;out.push(d)}
- return out}
-function apCalc(c,sel){const g=sorted(c),all=[...g.M,...g.F],per=[],skip=[],use=[];let total=0,hol=0;
- [...new Set(sel)].sort().forEach(ym=>{const A=c.att[ym]||{};if(!apHasData(A)){skip.push(ym);return}
-  const D=apDays(c,ym);per.push([ym,D.length]);total+=D.length;if(D.length)use.push([ym,D]);
-  D.forEach(d=>{const ci=calInfo(ym+'-'+String(d).padStart(2,'0'));if(ci&&(ci.why==='holiday'||ci.why==='break')&&!apMarked(A,d))hol++})});
- const R={};all.forEach(l=>{let p=0,x=0,t=0,k=0;
-  use.forEach(([ym,D])=>{const a=(c.att[ym]||{})[l.id]||{};D.forEach(d=>{const v=a[d];if(v==='x')x++;else if(v==='c')k++;else{p++;if(v==='t')t++}})});
-  R[l.id]={p,x,t,c:k}});
- return{g,all,total,per,skip,hol,R}}
-function apTable(c,sel,pr){
- const r=apCalc(c,sel),fp=v=>v===null?'—':v.toFixed(1)+'%',pc=p=>r.total?p/r.total*100:null;
- const info=`<div class="sub" style="margin:8px 0 0"><b>${r.total}</b> class day${r.total===1?'':'s'} counted${r.per.length?': '+r.per.map(([ym,n])=>apLabel(ym)+' ('+n+')').join(', '):''}.</div>`;
- const warn=pr?'':(r.skip.length?`<div class="smsg warn" style="margin:8px 0 0">No attendance has been recorded for ${r.skip.map(apLabel).join(', ')}, so ${r.skip.length===1?'that month was':'those months were'} left out of the percentages.</div>`:'')
-  +(r.hol?`<div class="smsg warn" style="margin:8px 0 0">${r.hol} official no-class day${r.hol>1?'s':''} (holiday / year-end break) in the selected months ${r.hol>1?'are':'is'} not marked “No class” yet, so ${r.hol>1?'they are':'it is'} counted as class day${r.hol>1?'s':''}. <button class="btn y" onclick="applyCal(false)" style="margin-left:6px">Mark official no-class days</button></div>`:'');
- if(!r.total)return info+warn+`<div class="sub" style="margin-top:8px">There are no class days to count in the selected month${sel.length>1?'s':''} yet.</div>`;
- const row=(l,i)=>{const s=r.R[l.id],v=pc(s.p);return`<tr><td class="n">${i+1}. ${esc(l.last)}, ${esc(l.first)}</td><td class="num">${s.p}</td><td class="num">${s.t}</td><td class="num">${s.x}</td><td class="num">${s.c}</td><td class="num"><b>${fp(v)}</b><span class="apbar"><i style="width:${v===null?0:Math.max(0,Math.min(100,v))}%"></i></span></td></tr>`};
- const avg=L=>L.length?fp(L.reduce((a,l)=>a+r.R[l.id].p,0)/(L.length*r.total)*100):'—',fr=(t,L)=>L.length?`<tr class="apf"><td class="n">${t}</td><td colspan="4"></td><td class="num">${avg(L)}</td></tr>`:'';
- const grp=(t,L)=>L.length?`<tr class="apg"><th colspan="6">${t}</th></tr>${L.map(row).join('')}`:'';
- return info+warn+`<table class="apt"><tr><th class="n">Learner</th><th class="num">Present</th><th class="num">Late</th><th class="num">Absent</th><th class="num">Cut</th><th class="num">Attendance %</th></tr>${grp('Male',r.g.M)}${grp('Female',r.g.F)}${fr('Male average',r.g.M)}${fr('Female average',r.g.F)}${fr('All learners',r.all)}</table>
- <div class="sub" style="margin:6px 0 0">Attendance % = days present ÷ class days × 100, combined across the selected months. Late days count as present, as in the SF2 grid. Cut = cutting classes, counted as absent.</div>`}
-function apHTML(){const c=C();if(!c)return'';const all=apMonths(c),sel=apEff(c),on=new Set(sel);
- const chips=all.map(ym=>{const has=apHasData(c.att[ym]||{}),n=has?apDays(c,ym).length:0,t=has?n+' day'+(n===1?'':'s'):'no records';
-  return`<button type="button" class="tab ${on.has(ym)?'on':''} ${has?'':'nd'}" data-m="${ym}" aria-pressed="${on.has(ym)}" title="${has?t+' counted':'No attendance recorded for this month yet'}" onclick="apToggle('${ym}')">${apLabel(ym)}<small>${t}</small></button>`}).join('');
- return`<div class="ap"><h4>Individual attendance %</h4><div class="sub" style="margin:0">Tap one month, or as many months as you need. Percentages update right away and combine all selected months.</div>
- <div class="apm noprint" role="group" aria-label="Months to include">${chips}</div>
- <div class="noprint" style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" onclick="apAll()">Select all months</button><button class="btn" onclick="apNone()">Clear selection</button><button class="btn d" onclick="apPrint()" ${sel.length?'':'disabled'}>🖨 Print this list</button></div>
- ${sel.length?apTable(c,sel,false):'<div class="sub" style="margin-top:10px">Select at least one month to see each learner’s attendance percentage.</div>'}</div>`}
-function apPaint(){const e=$('#apBox');if(e)e.innerHTML=apHTML()}
-function apSave(){try{localStorage.setItem('ecr-ap-months',JSON.stringify(apSel))}catch(e){}}
-function apToggle(ym){const c=C(),s=new Set(apEff(c));s.has(ym)?s.delete(ym):s.add(ym);apSel=[...s].sort();apSave();apPaint();const b=document.querySelector('#apBox [data-m="'+ym+'"]');if(b)b.focus()}
-function apAll(){apSel=apMonths(C());apSave();apPaint()}
-function apNone(){apSel=[];apSave();apPaint()}
-function apPrint(){const c=C(),sel=c?apEff(c):[],box=$('#pctPrint');if(!c||!sel.length||!box)return;
- box.innerHTML=`<h2 style="margin:0 0 4px">Individual attendance percentage</h2><div style="margin:0 0 8px;color:#444">${esc((S.p&&S.p.school)||'')}${S.p&&S.p.school?' · ':''}${esc(c.name)} · ${sel.map(apLabel).join(', ')}</div>`+apTable(c,sel,true);
- document.body.classList.add('pq-pct');setTimeout(()=>window.print(),250)}
-window.addEventListener('afterprint',()=>{document.body.classList.remove('pq-pct');const b=$('#pctPrint');if(b)b.innerHTML=''});
 /* class record */
 function recordBase(){return C().mode==='num'?numRec():descRec()}
 function descRec(){const c=C(),g=sorted(c),s=c.subj[tab]||c.subj[0],k=x=>`${s}|${term}|${x}`;
@@ -1953,7 +1886,7 @@ function topView(){tcFonts();tcMigrate();if(!tc.cid||!S.classes.some(c=>c.id===t
 /* ===== Version and update check =====
    When a newer index.html is uploaded to the website, devices that still hold the old copy are told to reload. Saved records
    live in the browser for the site address and are not touched by an update. */
-const APP_VERSION='2026.11.29-1';
+const APP_VERSION='2026.11.28-4';
 async function updFetchVersion(){try{const url=location.href.split('#')[0].split('?')[0],r=await fetch(url,{cache:'no-store',headers:{Range:'bytes=0-3999'}});if(!r.ok)return null;
  let txt='';if(r.body&&r.body.getReader){const rd=r.body.getReader(),x=await rd.read();txt=new TextDecoder().decode(x.value||new Uint8Array());try{rd.cancel()}catch(e){}}else txt=(await r.text()).slice(0,4000);
  const m=/<meta name="app-version" content="([^"]+)"/.exec(txt);return m?m[1]:null}catch(e){return null}}
